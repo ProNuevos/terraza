@@ -49,7 +49,7 @@ export class PwaService {
     }
     this.append('link', { rel: 'manifest', href: '/admin.webmanifest' });
     this.append('link', { rel: 'apple-touch-icon', href: '/icons/apple-180.png' });
-    this.append('meta', { name: 'theme-color', content: '#161a15' });
+    this.append('meta', { name: 'theme-color', content: '#141a12' });
     this.append('meta', { name: 'apple-mobile-web-app-title', content: 'Taita Admin' });
     if (!isDevMode() && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('/ngsw-worker.js', { scope: '/admin' }).catch(() => {});

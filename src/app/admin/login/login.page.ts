@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ViewEncapsulation } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { ContentStore } from '../../core/content/content.store';
@@ -8,6 +8,8 @@ import { PwaService } from '../../core/pwa/pwa.service';
 @Component({
   imports: [RouterLink],
   templateUrl: './login.page.html',
+  styleUrl: '../../../styles/admin.css',
+  encapsulation: ViewEncapsulation.None,
 })
 export class LoginPage {
   private readonly auth = inject(AuthService);

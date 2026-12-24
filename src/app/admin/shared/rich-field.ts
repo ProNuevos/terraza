@@ -7,9 +7,11 @@ import { FONTS, fontStack, Html } from '../../core/content/content.model';
 import { ContentStore } from '../../core/content/content.store';
 import { sanitizeHtml } from '../../core/content/sanitize';
 import { themeVariables } from '../../public-site/theme';
+import { Icon } from './icon';
 
 @Component({
   selector: 'app-rich-field',
+  imports: [Icon],
   templateUrl: './rich-field.html',
   host: { class: 'block' },
 })

@@ -1,12 +1,12 @@
 <main class="login-page">
 <section class="login" aria-labelledby="login-title">
-  <div class="login-art">
-    @if (media.url(content().business.logo); as logo) {<img [src]="logo" alt="">}
-    <p>{{ content().business.name }}</p>
-    <span>{{ content().business.subtitle }}</span>
-  </div>
+  <div class="login-art" role="img" [attr.aria-label]="content().business.name"></div>
   <form class="login-form" (submit)="submit($event, user.value, password.value)" novalidate>
     <a class="login-back" routerLink="/">← Volver a la web</a>
+    <div class="login-brand">
+      @if (media.url(content().business.logo); as logo) {<img [src]="logo" alt="">}
+      <span>{{ content().business.name }}</span>
+    </div>
     <h2 id="login-title">Administrar el sitio</h2>
     <p class="ad-muted">Ingresá con tu usuario para editar la web.</p>
 
