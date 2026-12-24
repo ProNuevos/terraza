@@ -19,6 +19,26 @@ describe('MenuPage', () => {
     });
   });
 
+  it('marks, orders and unmarks house specialties', async () => {
+    const fixture = TestBed.createComponent(MenuPage);
+    const element = fixture.nativeElement as HTMLElement;
+    const store = TestBed.inject(ContentStore);
+    const click = async (selector: string, index = 0) => {
+      element.querySelectorAll<HTMLButtonElement>(selector)[index].click();
+      await fixture.whenStable();
+    };
+    await fixture.whenStable();
+
+    await click('.ad-crown', 0);
+    await click('.ad-crown', 1);
+    expect(store.draft().menu.specialOrder).toEqual(['cocteles-1', 'cocteles-2']);
+    await click('.ad-special [aria-label="Antes"]', 1);
+    expect(store.draft().menu.specialOrder).toEqual(['cocteles-2', 'cocteles-1']);
+    await click('.ad-special .ad-btn-text-danger', 0);
+    expect(store.draft().menu.specialOrder).toEqual(['cocteles-1']);
+    expect(store.draft().menu.categories[0].items[1].special).toBe(false);
+  });
+
   it('adds, reorders and deletes categories and products', async () => {
     const fixture = TestBed.createComponent(MenuPage);
     const element = fixture.nativeElement as HTMLElement;

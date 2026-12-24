@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="pin" x1="11" y1="7" x2="35" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#C6FF9C"/><stop offset=".42" stop-color="#72F34A"/><stop offset="1" stop-color="#258B35"/></linearGradient>
+    <linearGradient id="heart" x1="18" y1="17" x2="30" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE58C"/><stop offset="1" stop-color="#FF6A31"/></linearGradient>
+    <filter id="shadow" x="4" y="2" width="40" height="45" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".52"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M24 5a15 15 0 0 0-15 15c0 10.5 15 23 15 23s15-12.5 15-23A15 15 0 0 0 24 5Z" fill="#111A13" stroke="#0A100B" stroke-width="3"/>
+    <path d="M24 6.5A13.5 13.5 0 0 0 10.5 20c0 9.2 13.5 21 13.5 21S37.5 29.2 37.5 20A13.5 13.5 0 0 0 24 6.5Z" fill="url(#pin)" stroke="#C7FFA0" stroke-opacity=".8" stroke-width="1.2"/>
+    <path d="M24 12c-4.4 0-8 3.6-8 8 0 5.6 8 13 8 13s8-7.4 8-13c0-4.4-3.6-8-8-8Z" fill="#1D3122" stroke="#247B32" stroke-width="1.2"/>
+    <path d="M24 27.8s-5.7-3.4-5.7-7.1a3.3 3.3 0 0 1 5.7-2.2 3.3 3.3 0 0 1 5.7 2.2c0 3.7-5.7 7.1-5.7 7.1Z" fill="url(#heart)"/>
+    <path d="M15 15c2-4 5-5.5 8-6" stroke="#F0FFD7" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>

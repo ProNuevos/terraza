@@ -14,7 +14,7 @@
       @if (c.sections.footer) {<a href="#contacto" (click)="scrollTo($event)" class="hover:text-teal transition-colors">{{ c.nav.contact }}</a>}
     </div>
     @if (c.sections.reservations) {
-    <a href="#reservas" (click)="scrollTo($event)" class="hidden md:inline-block bg-coral text-white font-bold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all hover:scale-105 shadow-lg">
+    <a href="#reservas" aria-haspopup="dialog" (click)="openBooking($event)" class="hidden md:inline-block bg-coral text-white font-bold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all hover:scale-105 shadow-lg">
       {{ c.nav.reserve }}
     </a>
     }
@@ -35,7 +35,7 @@
       </a>
         }
         @if (c.sections.reservations) {
-      <a href="#reservas" (click)="scrollTo($event)" class="w-full sm:w-auto bg-coral text-white font-bold px-8 py-3.5 rounded-full uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all inline-flex items-center justify-center gap-2 shadow-lg">
+      <a href="#reservas" aria-haspopup="dialog" (click)="openBooking($event)" class="w-full sm:w-auto bg-coral text-white font-bold px-8 py-3.5 rounded-full uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all inline-flex items-center justify-center gap-2 shadow-lg">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2"/></svg>
         {{ c.hero.whatsappButton }}
       </a>
@@ -109,6 +109,31 @@
       <div class="neon-rule"></div>
     </div>
 
+    @if (specials().length) {
+    <div appReveal class="specials">
+      <h3 class="specials-title">
+        <img class="specials-crown" src="/images/corona.svg" alt="" aria-hidden="true">
+        <span>{{ c.menu.specialTitle }}</span>
+      </h3>
+      <div class="specials-grid" [class.single]="specials().length === 1">
+        @for (item of specials(); track item.id) {
+          <article class="special-card">
+            <div class="special-image">
+              @if (media.url(item.image); as src) {<img [src]="src" [alt]="item.name" loading="lazy">}
+              <span class="special-seal"><img class="" src="/images/corona.svg" alt="" aria-hidden="true"></span>
+              @if (item.tag) {<span class="menu-tag" [style.backgroundColor]="item.tagColor">{{ item.tag }}</span>}
+            </div>
+            <div class="special-body">
+              <h4>{{ item.name }}</h4>
+              <div class="special-description" [appRich]="item.description"></div>
+              <span class="special-price">{{ c.business.currency }}{{ item.price }}</span>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+    }
+
     <div appReveal class="flex flex-wrap justify-center gap-3 mb-12">
       @for (entry of categories(); track entry.id) {
         <button type="button" class="tab-btn font-bold text-sm uppercase tracking-widest px-6 py-2.5 rounded-full"
@@ -135,7 +160,7 @@
           </div>
         </article>
       } @empty {
-        <p class="col-span-full text-center font-medium" style="color:#5b4150">Estamos actualizando la carta. Volvé pronto.</p>
+        @if (!specials().length) {<p class="col-span-full text-center font-medium" style="color:#5b4150">Estamos actualizando la carta. Volvé pronto.</p>}
       }
     </div>
   </div>
@@ -178,54 +203,12 @@
       <div class="mt-4 font-medium" style="color:#5b4150" [appRich]="c.reservations.intro"></div>
     </div>
 
-    <form id="reservaForm" #reservationForm="ngForm" (ngSubmit)="submitReservation(reservationForm)" appReveal class="space-y-5 bg-white rounded-3xl p-6 md:p-10 shadow-2xl border-t-8" style="border-color:var(--coral)">
-      <div class="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label for="f-nombre" class="text-xs font-bold uppercase tracking-widest text-teal">Nombre</label>
-          <input required id="f-nombre" name="name" [(ngModel)]="reservation.name" type="text" placeholder="Tu nombre" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-        </div>
-        <div>
-          <label for="f-tel" class="text-xs font-bold uppercase tracking-widest text-teal">Teléfono</label>
-          <input id="f-tel" name="phone" [(ngModel)]="reservation.phone" type="tel" placeholder="Opcional" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-        </div>
-        <div>
-          <label for="f-fecha" class="text-xs font-bold uppercase tracking-widest text-teal">Fecha</label>
-          <input required id="f-fecha" name="date" [(ngModel)]="reservation.date" type="date" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label for="f-hora" class="text-xs font-bold uppercase tracking-widest text-teal">Hora</label>
-            <input required id="f-hora" name="time" [(ngModel)]="reservation.time" type="time" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-          </div>
-          <div>
-            <label for="f-personas" class="text-xs font-bold uppercase tracking-widest text-teal">Personas</label>
-            <select id="f-personas" name="people" [(ngModel)]="reservation.people" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-              @for (option of people(); track $index) {<option>{{ option }}</option>}
-            </select>
-          </div>
-        </div>
-        <div>
-          <label for="f-zona" class="text-xs font-bold uppercase tracking-widest text-teal">Zona</label>
-          <select id="f-zona" name="area" [(ngModel)]="reservation.area" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-            @for (option of areas(); track $index) {<option>{{ option }}</option>}
-          </select>
-        </div>
-        <div>
-          <label for="f-ocasion" class="text-xs font-bold uppercase tracking-widest text-teal">Ocasión (opcional)</label>
-          <input id="f-ocasion" name="occasion" [(ngModel)]="reservation.occasion" type="text" placeholder="Cumpleaños, aniversario..." class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-        </div>
-      </div>
-      <div>
-        <label for="f-nota" class="text-xs font-bold uppercase tracking-widest text-teal">Mensaje adicional</label>
-        <textarea id="f-nota" name="note" [(ngModel)]="reservation.note" rows="3" placeholder="Alergias, peticiones especiales..." class="field mt-2 w-full px-4 py-3 text-sm font-medium resize-none"></textarea>
-      </div>
-      <button type="submit" [disabled]="!hasWhatsapp()"
-              class="w-full bg-[#25D366] hover:brightness-110 text-white font-bold py-4 rounded-xl uppercase tracking-widest text-sm transition-all hover:scale-[1.01] inline-flex items-center justify-center gap-2 shadow-lg">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2"/></svg>
-        {{ c.reservations.button }}
+    <div appReveal class="text-center">
+      <button type="button" class="booking-open" (click)="openBooking($event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>
+        Reservar mi mesa
       </button>
-      <p class="text-center text-xs font-medium" style="color:#5b4150">{{ c.reservations.note }}</p>
-    </form>
+    </div>
   </div>
 </section>
 }
@@ -261,14 +244,85 @@
 </footer>
 }
 
+<!-- ============ MODAL DE RESERVA ============ -->
+@if (c.sections.reservations) {
+<dialog #booking class="booking" aria-labelledby="booking-title" (click)="closeOnBackdrop($event)" (close)="bookingClosed()">
+  <header class="booking-head">
+    <button type="button" class="booking-close" aria-label="Cerrar" (click)="closeBooking()">✕</button>
+    @if (media.url(c.business.logo); as logo) {<img [src]="logo" alt="">}
+    <p class="booking-kicker" [appRich]="c.reservations.kicker"></p>
+    <h2 id="booking-title" [appRich]="c.reservations.title" [richInline]="true"></h2>
+  </header>
+  <form id="reservaForm" #reservationForm="ngForm" (ngSubmit)="submitReservation(reservationForm)" novalidate
+        class="booking-form space-y-4" [class.attempted]="attempted()">
+    <div class="booking-intro" [appRich]="c.reservations.intro"></div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div>
+        <label for="f-nombre" class="text-xs font-bold uppercase tracking-widest booking-label">Nombre</label>
+        <input required id="f-nombre" name="name" [(ngModel)]="reservation.name" type="text" placeholder="Tu nombre" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+      </div>
+      <div>
+        <label for="f-tel" class="text-xs font-bold uppercase tracking-widest booking-label">Teléfono</label>
+        <input id="f-tel" name="phone" [(ngModel)]="reservation.phone" type="tel" placeholder="Opcional" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+      </div>
+      <div>
+        <label for="f-fecha" class="text-xs font-bold uppercase tracking-widest booking-label">Fecha</label>
+        <input required id="f-fecha" name="date" [(ngModel)]="reservation.date" type="date" [min]="today" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="f-hora" class="text-xs font-bold uppercase tracking-widest booking-label">Hora</label>
+          <input required id="f-hora" name="time" [(ngModel)]="reservation.time" type="time" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+        </div>
+        <div>
+          <label for="f-personas" class="text-xs font-bold uppercase tracking-widest booking-label">Personas</label>
+          <select id="f-personas" name="people" [(ngModel)]="reservation.people" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+            @for (option of people(); track $index) {<option>{{ option }}</option>}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="f-zona" class="text-xs font-bold uppercase tracking-widest booking-label">Zona</label>
+        <select id="f-zona" name="area" [(ngModel)]="reservation.area" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+          @for (option of areas(); track $index) {<option>{{ option }}</option>}
+        </select>
+      </div>
+      <div>
+        <label for="f-ocasion" class="text-xs font-bold uppercase tracking-widest booking-label">Ocasión (opcional)</label>
+        <input id="f-ocasion" name="occasion" [(ngModel)]="reservation.occasion" type="text" placeholder="Cumpleaños, aniversario..." class="field mt-2 w-full px-4 py-3 text-sm font-medium">
+      </div>
+    </div>
+    <div>
+      <label for="f-nota" class="text-xs font-bold uppercase tracking-widest booking-label">Mensaje adicional</label>
+      <textarea id="f-nota" name="note" [(ngModel)]="reservation.note" rows="3" placeholder="Alergias, peticiones especiales..." class="field mt-2 w-full px-4 py-3 text-sm font-medium resize-none"></textarea>
+    </div>
+    <footer class="booking-foot space-y-3">
+      @if (attempted() && reservationForm.invalid) {<p class="booking-error" role="alert">Completá tu nombre, la fecha y la hora para enviar la reserva.</p>}
+      <button type="submit" [disabled]="!hasWhatsapp()"
+              class="booking-send">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2"/></svg>
+        {{ c.reservations.button }}
+      </button>
+      <p class="booking-note">{{ c.reservations.note }}</p>
+    </footer>
+  </form>
+</dialog>
+}
+
 <nav class="tabbar md:hidden" aria-label="Secciones">
+  <span class="tab-bubble" [class.off]="activeTab() < 0" [class.reserve]="tabs()[bubbleTab()]?.id === 'reservas'"
+        [style.width.%]="100 / tabs().length" [style.transform]="'translateX(' + bubbleTab() * 100 + '%)'" aria-hidden="true"><i #bubble></i></span>
   @for (tab of tabs(); track tab.id) {
-  <a [href]="'#' + tab.id" (click)="scrollTo($event)" [class.on]="activeSection() === tab.id" [class.main]="tab.id === 'reservas'"
+  <a [href]="'#' + tab.id" (click)="tab.id === 'reservas' ? openBooking($event) : scrollTo($event)" [attr.aria-haspopup]="tab.id === 'reservas' ? 'dialog' : null" [class.on]="activeSection() === tab.id" [class.reserve]="tab.id === 'reservas'"
      [attr.aria-current]="activeSection() === tab.id ? 'location' : null">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="tab.icon"/></svg>
-    <span>{{ tab.label }}</span>
+    <span class="tab-icon" aria-hidden="true">
+      <img [src]="'/images/nav3d-' + tab.icon + '.svg'" alt="">
+      <b [style.maskImage]="'url(/images/nav-' + tab.icon + '.svg)'"></b>
+    </span>
+    <span class="tab-label">{{ tab.label }}</span>
   </a>
   }
+  <span class="tab-handle" aria-hidden="true"></span>
 </nav>
 
 <!-- WhatsApp flotante -->

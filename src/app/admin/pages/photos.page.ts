@@ -1,8 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { MediaItem, MediaLibrary } from '../../core/content/media.library';
+import { Album } from '../shared/album';
 import { DialogService } from '../shared/dialog.service';
 
 @Component({
+  imports: [Album],
   template: `
     <section class="ad-card">
       <header>
@@ -30,6 +32,12 @@ import { DialogService } from '../shared/dialog.service';
       @if (!media.items().length) {
         <p class="ad-empty">Todavía no subiste fotos. Las que subas acá se pueden usar en cualquier sección.</p>
       }
+    </section>
+
+    <section class="ad-card">
+      <h2>Álbum de platos</h2>
+      <p class="ad-muted">Fotos de referencia para tus platos. Se eligen desde "Cambiar foto" en cada producto.</p>
+      <app-album [selectable]="false" />
     </section>
   `,
 })

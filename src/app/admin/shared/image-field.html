@@ -30,11 +30,8 @@
           <img [src]="item.url" [alt]="item.name" loading="lazy">
         </button>
       }
-      @for (ref of builtin; track ref) {
-        <button type="button" (click)="pick(ref)" [class.selected]="value() === ref">
-          <img [src]="ref" [alt]="ref" loading="lazy">
-        </button>
-      }
     </div>
+    <h4 class="ad-album-title">Álbum de platos</h4>
+    <app-album [selected]="value()" (pick)="pick($event)" />
   }
 </dialog>

@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 
 const ICONS = {
   menu: 'M4 7h16M4 12h16M4 17h16',
+  crown: 'M4 16 3 7l5 4 4-6 4 6 5-4-1 9zM4 20h16',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   lock: 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2',
   eyeOff: 'M3 3l18 18M10.6 5.1A10 10 0 0 1 22 12a17 17 0 0 1-3 3.8M6.5 6.5A16 16 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2',

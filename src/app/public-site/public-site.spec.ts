@@ -59,6 +59,75 @@ describe('PublicSite', () => {
     expect(navigate).toHaveBeenCalledWith('/admin');
   });
 
+  it('moves the bubble to the tapped tab and hides it on the hero', async () => {
+    window.scrollTo = () => {};
+    const { fixture, element } = await render();
+    const bubble = element.querySelector<HTMLElement>('.tab-bubble')!;
+    expect(bubble.classList).toContain('off');
+    element.querySelector<HTMLAnchorElement>('.tabbar a[href="#reservas"]')!.click();
+    await fixture.whenStable();
+    expect(bubble.classList).not.toContain('off');
+    expect(bubble.classList).toContain('reserve');
+    expect(bubble.style.transform).toBe('translateX(200%)');
+  });
+
+  it('lifts specialties out of their tab and hides them with the dish', async () => {
+    const store = TestBed.inject(ContentStore);
+    const names = (element: HTMLElement, selector: string) => [...element.querySelectorAll(selector)].map(node => node.textContent!.trim());
+    await store.update(d => {
+      d.menu.categories[3].items.forEach(item => item.special = true);
+      d.menu.categories[0].items[0].special = true;
+      d.menu.specialOrder = ['principales-1', 'cocteles-1'];
+    });
+    await store.publish();
+    const { fixture, element } = await render();
+    expect(names(element, '.special-card h4').slice(0, 2)).toEqual(['Rib Eye 400 g', 'Negroni de la Casa']);
+    expect(names(element, 'button.tab-btn')).not.toContain('Platos principales');
+    expect(names(element, '.menu-card h3')).not.toContain('Negroni de la Casa');
+
+    await store.update(d => d.menu.categories[3].items[0].visible = false);
+    await store.publish();
+    await fixture.whenStable();
+    expect(names(element, '.special-card h4')).not.toContain('Rib Eye 400 g');
+
+    await store.update(d => d.menu.categories.forEach(c => c.items.forEach(item => item.special = false)));
+    await store.publish();
+    await fixture.whenStable();
+    expect(element.querySelector('.specials')).toBeNull();
+    expect(names(element, '.menu-card h3')).toContain('Negroni de la Casa');
+  });
+
+  it('books from a modal and only sends a complete reservation', async () => {
+    const { fixture, element } = await render();
+    const dialog = element.querySelector('dialog')!;
+    dialog.showModal = vi.fn();
+    dialog.close = vi.fn();
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const send = async () => {
+      element.querySelector('form')!.dispatchEvent(new Event('submit'));
+      await fixture.whenStable();
+    };
+
+    element.querySelector<HTMLButtonElement>('.booking-open')!.click();
+    element.querySelector<HTMLAnchorElement>('.tabbar a[href="#reservas"]')!.click();
+    expect(dialog.showModal).toHaveBeenCalledTimes(2);
+
+    await send();
+    expect(open).not.toHaveBeenCalled();
+    expect(element.querySelector('.booking-error')).toBeTruthy();
+
+    for (const [id, value] of [['f-nombre', 'Ana'], ['f-fecha', '2027-01-15']]) {
+      const input = element.querySelector<HTMLInputElement>('#' + id)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    }
+    await fixture.whenStable();
+    await send();
+    expect(open.mock.calls[0][0]).toContain('wa.me');
+    expect(dialog.close).toHaveBeenCalled();
+    open.mockRestore();
+  });
+
   it('builds the WhatsApp message with the business name and a digits-only number', () => {
     const message = reservationMessage(DEFAULT_CONTENT.reservations.messageTemplate, 'El Taita', {
       name: ' Ana $& ', phone: '', date: '2026-12-31', time: '21:00', people: '4', area: 'Barra', occasion: '', note: '',

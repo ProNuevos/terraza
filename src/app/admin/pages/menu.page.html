@@ -4,6 +4,32 @@
   <app-rich-field label="Título" [value]="c().menu.title" (valueChange)="set('menu.title', $event)" />
 </section>
 
+<section class="ad-card ad-premium">
+  <h2 class="ad-crown-title"><img class="" src="/images/corona.svg" alt="" aria-hidden="true">Especialidades ({{ specials().length }})</h2>
+  <p class="ad-muted">Se muestran destacadas arriba de la carta, en este orden. El primero sale en grande.</p>
+  <app-text-field label="Título del bloque" [value]="c().menu.specialTitle" [maxlength]="60" (valueChange)="set('menu.specialTitle', $event)" />
+  @for (entry of specials(); track entry.item.id; let i = $index) {
+    <article class="ad-item ad-special">
+      <div class="ad-row">
+        <div class="ad-row-title" [class.ad-off]="!entry.item.visible || !entry.category.visible">
+          @if (media.url(entry.item.image); as src) {<img [src]="src" alt="">}
+          <span>
+            <strong>{{ entry.item.name || 'Sin nombre' }}</strong>
+            <span class="ad-muted">{{ entry.category.name }}{{ entry.item.visible && entry.category.visible ? '' : ' · oculto, no se ve en la web' }}</span>
+          </span>
+        </div>
+        <div class="ad-row-buttons">
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Antes" [disabled]="i === 0" (click)="shiftSpecial(i, -1)">↑</button>
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Después" [disabled]="i === specials().length - 1" (click)="shiftSpecial(i, 1)">↓</button>
+          <button type="button" class="ad-btn ad-btn-small ad-btn-text-danger" (click)="toggleSpecial(entry.item.id)">Quitar</button>
+        </div>
+      </div>
+    </article>
+  } @empty {
+    <p class="ad-empty">Todavía no hay especialidades. Tocá la corona de un plato para destacarlo.</p>
+  }
+</section>
+
 <section class="ad-card">
   <header>
     <h2>Categorías</h2>
@@ -38,7 +64,7 @@
       <button type="button" class="ad-btn ad-btn-primary ad-btn-small ad-add-item" (click)="addItem()">Agregar producto</button>
     </header>
     @for (item of current.items; track item.id; let i = $index) {
-      <article class="ad-item">
+      <article class="ad-item" [class.ad-premium]="item.special">
         <div class="ad-row">
           <button type="button" class="ad-row-title" [class.ad-off]="!item.visible" [attr.aria-expanded]="editing() === item.id"
                   (click)="editing.set(editing() === item.id ? '' : item.id)">
@@ -48,9 +74,13 @@
               <span class="ad-muted">{{ c().business.currency }}{{ item.price }}{{ item.visible ? '' : ' · oculto' }}</span>
             </span>
           </button>
-          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Subir" [disabled]="i === 0" (click)="shift(path() + '.items', i, -1)">↑</button>
-          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Bajar" [disabled]="i === current.items.length - 1" (click)="shift(path() + '.items', i, 1)">↓</button>
-          <button type="button" class="ad-btn ad-btn-small" (click)="editing.set(editing() === item.id ? '' : item.id)">{{ editing() === item.id ? 'Listo' : 'Editar' }}</button>
+          <div class="ad-row-buttons">
+          <button type="button" class="ad-btn ad-btn-small ad-icon ad-crown" [attr.aria-pressed]="item.special" aria-label="Especialidad de la casa"
+                    title="Especialidad de la casa" (click)="toggleSpecial(item.id)"><app-icon name="crown" /></button>
+            <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Subir" [disabled]="i === 0" (click)="shift(path() + '.items', i, -1)">↑</button>
+            <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Bajar" [disabled]="i === current.items.length - 1" (click)="shift(path() + '.items', i, 1)">↓</button>
+            <button type="button" class="ad-btn ad-btn-small" (click)="editing.set(editing() === item.id ? '' : item.id)">{{ editing() === item.id ? 'Listo' : 'Editar' }}</button>
+        </div>
         </div>
         @if (editing() === item.id) {
           <app-image-field label="Foto del producto" [value]="item.image" (valueChange)="setItem(i, 'image', $event)" />

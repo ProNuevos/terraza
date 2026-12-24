@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="frame" x1="7" y1="9" x2="39" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#C4FF9A"/><stop offset=".45" stop-color="#72F34A"/><stop offset="1" stop-color="#27853A"/></linearGradient>
+    <linearGradient id="scene" x1="14" y1="20" x2="34" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#344738"/><stop offset="1" stop-color="#17231C"/></linearGradient>
+    <linearGradient id="sun" x1="29" y1="15" x2="36" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF2A9"/><stop offset="1" stop-color="#FF9C31"/></linearGradient>
+    <filter id="shadow" x="2" y="3" width="44" height="43" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <rect x="6" y="8" width="36" height="32" rx="5" fill="#101710" stroke="#0A100B" stroke-width="3"/>
+    <rect x="8" y="10" width="32" height="28" rx="3" fill="url(#frame)"/>
+    <rect x="10.5" y="12.5" width="27" height="23" rx="1.5" fill="url(#scene)"/>
+    <circle cx="31.5" cy="18" r="3.5" fill="url(#sun)" stroke="#8A541B" stroke-width=".8"/>
+    <path d="m12 31 7-7 5 5 3-3 8 9H12v-4Z" fill="#43A84A" stroke="#A4FF7A" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="m12 31 7-7 5 5" stroke="#D2FFAE" stroke-opacity=".8" stroke-width="1"/>
+  </g>
+</svg>

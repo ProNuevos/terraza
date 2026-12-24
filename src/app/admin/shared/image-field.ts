@@ -1,12 +1,13 @@
 import { Component, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
-import { BUILTIN_IMAGES, ImageRef } from '../../core/content/content.model';
+import { ImageRef } from '../../core/content/content.model';
 import { MediaLibrary } from '../../core/content/media.library';
 import { DialogService } from './dialog.service';
 import { TextField } from './text-field';
+import { Album } from './album';
 
 @Component({
   selector: 'app-image-field',
-  imports: [TextField],
+  imports: [TextField, Album],
   templateUrl: './image-field.html',
   host: { class: 'block' },
 })
@@ -18,7 +19,6 @@ export class ImageField {
   readonly altChange = output<string>();
 
   protected readonly media = inject(MediaLibrary);
-  protected readonly builtin = BUILTIN_IMAGES;
   private readonly dialogs = inject(DialogService);
   protected readonly busy = signal(false);
   protected readonly open = signal(false);

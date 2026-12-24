@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="steel" x1="10" y1="10" x2="34" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#F4FFD9"/><stop offset=".3" stop-color="#72F34A"/><stop offset=".7" stop-color="#48C63C"/><stop offset="1" stop-color="#1D6B2B"/></linearGradient>
+    <linearGradient id="ember" x1="23" y1="13" x2="38" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE58C"/><stop offset=".46" stop-color="#FFC928"/><stop offset="1" stop-color="#FF542E"/></linearGradient>
+    <filter id="shadow" x="3" y="3" width="42" height="44" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 7v9a3.5 3.5 0 0 0 7 0V7m-3.5 0v34" stroke="#102017" stroke-width="6"/>
+    <path d="M12 7v9a3.5 3.5 0 0 0 7 0V7m-3.5 0v34" stroke="url(#steel)" stroke-width="3.4"/>
+    <path d="M34 7c-4 4-6 9-6 15h6v19M34 7v15" stroke="#102017" stroke-width="6"/>
+    <path d="M34 7c-4 4-6 9-6 15h6v19M34 7v15" stroke="url(#ember)" stroke-width="3.4"/>
+    <path d="M11 9h9" stroke="#F1FFD9" stroke-opacity=".8" stroke-width="1.2"/>
+  </g>
+</svg>

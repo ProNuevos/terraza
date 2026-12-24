@@ -1,9 +1,10 @@
-import { afterNextRender, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, linkedSignal, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { ContentStore } from '../core/content/content.store';
 import { MediaLibrary } from '../core/content/media.library';
+import { specialties } from '../core/content/specialties';
 import { CountUpDirective, isPreview, RevealDirective } from '../shared/reveal.directive';
 import { RichDirective } from '../shared/rich.directive';
 import { Reservation, reservationMessage, whatsappUrl } from './reservation';
@@ -21,15 +22,27 @@ export class PublicSite {
 
   private readonly router = inject(Router);
   private taps: number[] = [];
+  private pinned = 0;
+  private spy?: () => void;
+  private readonly booking = viewChild<ElementRef<HTMLDialogElement>>('booking');
+  protected readonly attempted = signal(false);
+  protected readonly today = new Date().toLocaleDateString('sv');
+  private readonly bubble = viewChild<ElementRef<HTMLElement>>('bubble');
   protected readonly activeSection = signal('inicio');
   private readonly selected = signal('');
-  protected readonly categories = computed(() => this.content().menu.categories.filter(category => category.visible));
+  protected readonly specials = computed(() => specialties(this.content().menu)
+    .filter(({ item, category }) => item.visible && category.visible)
+    .map(({ item }) => item));
+  protected readonly categories = computed(() => this.content().menu.categories.filter(category => {
+    const shown = category.items.filter(item => item.visible);
+    return category.visible && !(shown.length && shown.every(item => item.special));
+  }));
   protected readonly category = computed(() =>
     this.categories().find(category => category.id === this.selected()) ?? this.categories()[0]);
   protected readonly phrases = computed(() => this.content().marquee.filter(text => text.trim()));
   protected readonly areas = computed(() => this.content().reservations.areas.filter(text => text.trim()));
   protected readonly people = computed(() => this.content().reservations.people.filter(text => text.trim()));
-  protected readonly items = computed(() => this.category()?.items.filter(item => item.visible) ?? []);
+  protected readonly items = computed(() => this.category()?.items.filter(item => item.visible && !item.special) ?? []);
   protected readonly hasWhatsapp = computed(() => /\d/.test(this.content().business.whatsapp));
   protected readonly telHref = computed(() => `tel:${this.content().business.phone.replace(/[^\d+]/g, '')}`);
 
@@ -47,18 +60,38 @@ export class PublicSite {
   protected readonly tabs = computed(() => {
     const { nav, sections } = this.content();
     return [
-      { id: 'nosotros', label: nav.about, shown: sections.about, icon: 'M12 3 3 10v11h6v-6h6v6h6V10z' },
-      { id: 'menu', label: nav.menu, shown: sections.menu, icon: 'M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 3c-2 1-3 4-3 7h3v11' },
-      { id: 'reservas', label: nav.reserve, shown: sections.reservations, icon: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4' },
-      { id: 'galeria', label: nav.gallery, shown: sections.gallery, icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01' },
-      { id: 'contacto', label: nav.contact, shown: sections.footer, icon: 'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+      { id: 'nosotros', label: nav.about, shown: sections.about, icon: 'nosotros' },
+      { id: 'menu', label: nav.menu, shown: sections.menu, icon: 'menu' },
+      { id: 'reservas', label: nav.reserve, shown: sections.reservations, icon: 'reservas' },
+      { id: 'galeria', label: nav.gallery, shown: sections.gallery, icon: 'ambiente' },
+      { id: 'contacto', label: nav.contact, shown: sections.footer, icon: 'contacto' },
     ].filter(tab => tab.shown);
+  });
+  protected readonly activeTab = computed(() => this.tabs().findIndex(tab => tab.id === this.activeSection()));
+  protected readonly bubbleTab = linkedSignal<number, number>({
+    source: this.activeTab,
+    computation: (index, previous) => index >= 0 ? index : previous?.value ?? 0,
   });
 
   constructor() {
     const destroy = inject(DestroyRef);
+    effect(() => {
+      const bubble = this.bubble()?.nativeElement;
+      if (this.activeTab() < 0 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      bubble?.animate?.([
+        { transform: 'scale(1, 1)' },
+        { transform: 'scale(1.35, .78)', offset: .3 },
+        { transform: 'scale(.9, 1.14)', offset: .65 },
+        { transform: 'scale(1, 1)' },
+      ], { duration: 520, easing: 'ease-out' });
+    });
     afterNextRender(() => {
       const spy = () => {
+        if (this.pinned) {
+          return;
+        }
         const line = window.innerHeight * 0.45;
         const passed = [...document.querySelectorAll('header[id], section[id], footer[id]')]
           .filter(section => section.getBoundingClientRect().top <= line);
@@ -66,6 +99,7 @@ export class PublicSite {
         const current = atEnd ? this.tabs().at(-1)?.id : passed.at(-1)?.id;
         this.activeSection.set(current ?? 'inicio');
       };
+      this.spy = spy;
       window.addEventListener('scroll', spy, { passive: true });
       destroy.onDestroy(() => window.removeEventListener('scroll', spy));
     });
@@ -118,16 +152,51 @@ export class PublicSite {
     if (!target) {
       return;
     }
+    // Without this the scroll spy drags the bubble through every section passed on the way.
+    this.activeSection.set(href.slice(1));
+    clearTimeout(this.pinned);
+    this.pinned = window.setTimeout(() => this.pinned = 0, 1200);
+    window.addEventListener('scrollend', () => {
+      clearTimeout(this.pinned);
+      this.pinned = 0;
+    }, { once: true });
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
     history.replaceState(null, '', location.pathname + location.search + href);
   }
 
+  protected openBooking(event: Event): void {
+    event.preventDefault();
+    const dialog = this.booking()?.nativeElement;
+    if (!dialog || dialog.open) {
+      return;
+    }
+    this.attempted.set(false);
+    this.activeSection.set('reservas');
+    dialog.showModal?.();
+  }
+
+  protected closeBooking(): void {
+    this.booking()?.nativeElement.close?.();
+  }
+
+  protected closeOnBackdrop(event: Event): void {
+    if (event.target === event.currentTarget) {
+      this.closeBooking();
+    }
+  }
+
+  protected bookingClosed(): void {
+    this.spy?.();
+  }
+
   protected submitReservation(form: NgForm): void {
+    this.attempted.set(true);
     if (form.invalid || !this.reservation.name.trim()) {
       return;
     }
     const { reservations, business } = this.content();
     const message = reservationMessage(reservations.messageTemplate, business.name, this.reservation);
     window.open(this.whatsapp(message), '_blank', 'noopener,noreferrer');
+    this.closeBooking();
   }
 }

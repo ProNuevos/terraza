@@ -94,6 +94,12 @@
   .ad-row-title img { width: 3.25rem; height: 3.25rem; border-radius: .65rem; object-fit: cover; }
   .ad-row-title strong { display: block; font-size: .925rem; }
   .ad-off { opacity: .5; }
+  .ad-row-buttons { display: flex; align-items: center; justify-content: flex-end; gap: .4rem; margin-left: auto; }
+  .ad-btn.ad-crown[aria-pressed='true'] { border-color: var(--a-mango); color: var(--a-mango); }
+  .ad-crown[aria-pressed='true'] path { fill: currentColor; }
+  .ad-card.ad-premium, .ad-item.ad-premium { border-color: color-mix(in srgb, var(--a-mango) 55%, transparent); box-shadow: 0 0 30px -18px var(--a-mango); }
+  .ad-crown-title { display: flex; align-items: center; gap: .6rem; color: var(--a-mango); }
+  .ad-crown-title img { width: 2rem; height: auto; }
   .ad-tabs { display: flex; flex-wrap: wrap; gap: .45rem; }
   .ad-tabs button { min-height: 2.2rem; padding: .4rem .95rem; border: 1px solid var(--a-line); border-radius: 999px; background: var(--a-field); font-size: .8rem; font-weight: 600; cursor: pointer; }
   .ad-tabs button:hover { border-color: var(--a-muted); }
@@ -134,6 +140,12 @@
   .ad-picker-grid button { aspect-ratio: 1; overflow: hidden; border: 2px solid var(--a-line); border-radius: .75rem; cursor: pointer; }
   .ad-picker-grid button:hover { border-color: var(--a-muted); }
   .ad-picker-grid button.selected { border-color: var(--a-green); box-shadow: var(--a-glow); }
+  .ad-album { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+  .ad-album-title { margin: 1.25rem 0 .6rem; font-weight: 700; }
+  .ad-picker-grid figure { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+  .ad-picker-grid figcaption { color: var(--a-muted); font-size: .72rem; line-height: 1.25; text-align: center; }
+  .ad-picker-grid button:disabled { cursor: default; }
+  .ad-picker-grid figure button { width: 100%; }
   .ad-picker-grid img, .ad-photo img { width: 100%; height: 100%; object-fit: cover; }
 
   .ad-rich { display: flex; flex-direction: column; gap: .4rem; }

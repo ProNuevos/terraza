@@ -13,6 +13,18 @@ function createStore(): ContentStore {
 describe('ContentStore', () => {
   beforeEach(() => localStorage.clear());
 
+  it('loads content saved before specialties existed without marking any dish', () => {
+    const old = structuredClone(DEFAULT_CONTENT) as unknown as { menu: Record<string, unknown> & { categories: { items: Record<string, unknown>[] }[] } };
+    delete old.menu['specialTitle'];
+    delete old.menu['specialOrder'];
+    old.menu.categories.forEach(category => category.items.forEach(item => delete item['special']));
+    const menu = normalizeContent(old)!.menu;
+    expect(menu.categories.flatMap(category => category.items).some(item => item.special)).toBe(false);
+    expect(menu.specialTitle).toBe('Especialidad de la casa');
+    expect(menu.specialOrder).toEqual([]);
+    expect(normalizeContent({ ...DEFAULT_CONTENT, menu: { ...DEFAULT_CONTENT.menu, specialOrder: ['b', 3, 'a'] } })!.menu.specialOrder).toEqual(['b', 'a']);
+  });
+
   it('starts with the defaults and no pending changes', async () => {
     const store = createStore();
     await store.init();

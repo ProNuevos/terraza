@@ -1,3 +1,4 @@
+import { DISH_ALBUM } from './dish-album';
 export type Html = string;
 export type ImageRef = string;
 
@@ -17,10 +18,7 @@ export function fontStack(id: string): string {
   return `'${font.id}', ${font.fallback}`;
 }
 
-export const BUILTIN_IMAGES: ImageRef[] = [
-  'restaurant', 'steak', 'burger', 'seafood', 'tacos', 'wings', 'vegetariano',
-  'negroni', 'margarita', 'old-fashioned', 'beer', 'chocolate', 'cheesecake',
-].map(name => `/images/${name}.jpg`).concat('/images/taita.jpeg');
+export const BUILTIN_IMAGES: ImageRef[] = DISH_ALBUM.map(photo => photo.ref);
 
 export interface Photo {
   image: ImageRef;
@@ -41,6 +39,7 @@ export interface MenuItem {
   tagColor: string;
   image: ImageRef;
   visible: boolean;
+  special: boolean;
 }
 
 export interface Category {
@@ -103,7 +102,7 @@ export interface SiteContent {
   };
   marquee: string[];
   about: { kicker: Html; title: Html; text: Html; images: Photo[]; stats: Stat[] };
-  menu: { kicker: Html; title: Html; categories: Category[] };
+  menu: { kicker: Html; title: Html; specialTitle: string; specialOrder: string[]; categories: Category[] };
   gallery: { kicker: Html; title: Html; images: Photo[]; spaces: SpaceCard[] };
   reservations: {
     kicker: Html;

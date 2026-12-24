@@ -13,11 +13,17 @@ function merge(value: unknown, template: unknown, inList = false): unknown {
     if (!Array.isArray(value)) {
       return inList ? [] : structuredClone(template);
     }
+    // An empty template is a list of ids (menu.specialOrder): there is no entry shape to merge against.
+    if (!template.length) {
+      return value.filter(entry => typeof entry === 'string');
+    }
     return value.map(entry => merge(entry, template[0], true));
   }
   if (isRecord(template)) {
     const source = isRecord(value) ? value : {};
-    return Object.fromEntries(Object.entries(template).map(([key, child]) => [key, merge(source[key], child, inList)]));
+    // A missing boolean in a list means true (visible), but a dish is only a specialty when it says so.
+    return Object.fromEntries(Object.entries(template).map(([key, child]) =>
+      [key, key === 'special' ? source[key] === true : merge(source[key], child, inList)]));
   }
   if (typeof value === typeof template) {
     return value;

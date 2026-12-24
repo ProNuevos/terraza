@@ -1,7 +1,7 @@
 import { MenuItem, SiteContent } from './content.model';
 
 function item(id: string, name: string, description: string, price: number, tag: string, tagColor: string, image: string): MenuItem {
-  return { id, name, description: `<p>${description}</p>`, price, tag, tagColor, image, visible: true };
+  return { id, name, description: `<p>${description}</p>`, price, tag, tagColor, image, visible: true, special: false };
 }
 
 const accent = (text: string) => `<em><span style="color: var(--coral)">${text}</span></em>`;
@@ -66,6 +66,8 @@ export const DEFAULT_CONTENT: SiteContent = {
   menu: {
     kicker: '<p>Hecho para disfrutar</p>',
     title: `<p>La carta ${accent('Taita')}</p>`,
+    specialTitle: 'Especialidad de la casa',
+    specialOrder: [],
     categories: [
       {
         id: 'cocteles',
