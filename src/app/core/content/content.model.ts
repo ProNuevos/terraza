@@ -125,5 +125,6 @@ export interface SiteContent {
 }
 
 export function newId(): string {
-  return globalThis.crypto.randomUUID();
+  // randomUUID no existe en contextos no seguros, como abrir la web por http desde un teléfono en la red local.
+  return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
 }

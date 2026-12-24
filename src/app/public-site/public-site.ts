@@ -1,6 +1,7 @@
-import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { ContentStore } from '../core/content/content.store';
 import { MediaLibrary } from '../core/content/media.library';
 import { CountUpDirective, isPreview, RevealDirective } from '../shared/reveal.directive';
@@ -18,6 +19,9 @@ export class PublicSite {
   protected readonly media = inject(MediaLibrary);
   protected readonly content = isPreview() ? this.store.draft : this.store.published;
 
+  private readonly router = inject(Router);
+  private taps: number[] = [];
+  protected readonly activeSection = signal('inicio');
   private readonly selected = signal('');
   protected readonly categories = computed(() => this.content().menu.categories.filter(category => category.visible));
   protected readonly category = computed(() =>
@@ -40,7 +44,31 @@ export class PublicSite {
     note: '',
   };
 
+  protected readonly tabs = computed(() => {
+    const { nav, sections } = this.content();
+    return [
+      { id: 'nosotros', label: nav.about, shown: sections.about, icon: 'M12 3 3 10v11h6v-6h6v6h6V10z' },
+      { id: 'menu', label: nav.menu, shown: sections.menu, icon: 'M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 3c-2 1-3 4-3 7h3v11' },
+      { id: 'reservas', label: nav.reserve, shown: sections.reservations, icon: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4' },
+      { id: 'galeria', label: nav.gallery, shown: sections.gallery, icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01' },
+      { id: 'contacto', label: nav.contact, shown: sections.footer, icon: 'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+    ].filter(tab => tab.shown);
+  });
+
   constructor() {
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      const spy = () => {
+        const line = window.innerHeight * 0.45;
+        const passed = [...document.querySelectorAll('header[id], section[id], footer[id]')]
+          .filter(section => section.getBoundingClientRect().top <= line);
+        const atEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+        const current = atEnd ? this.tabs().at(-1)?.id : passed.at(-1)?.id;
+        this.activeSection.set(current ?? 'inicio');
+      };
+      window.addEventListener('scroll', spy, { passive: true });
+      destroy.onDestroy(() => window.removeEventListener('scroll', spy));
+    });
     const title = inject(Title);
     const meta = inject(Meta);
     effect(() => {
@@ -58,7 +86,17 @@ export class PublicSite {
       }
     };
     window.addEventListener('storage', reload);
-    inject(DestroyRef).onDestroy(() => window.removeEventListener('storage', reload));
+    destroy.onDestroy(() => window.removeEventListener('storage', reload));
+  }
+
+  protected brandTap(event: Event): void {
+    this.scrollTo(event);
+    const now = Date.now();
+    this.taps = [...this.taps.filter(time => now - time < 2500), now];
+    if (this.taps.length >= 5 && !isPreview()) {
+      this.taps = [];
+      this.router.navigateByUrl('/admin');
+    }
   }
 
   protected select(id: string): void {

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router, UrlTree } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { App } from '../../app';
 import { AuthService } from './auth.service';
 import { authGuard } from './auth.guard';
@@ -22,20 +22,19 @@ describe('admin access', () => {
     expect(sessionStorage.getItem('taita.session')).toBeNull();
   });
 
-  it('asks for login when the panel is opened without a session', () => {
-    const result = TestBed.runInInjectionContext(() => authGuard({} as never, {} as never));
-    expect(result instanceof UrlTree).toBe(true);
-    expect(TestBed.inject(AuthService).loginOpen()).toBe(true);
+  it('sends visitors without a session to the login route', () => {
+    const run = () => TestBed.runInInjectionContext(() => authGuard({} as never, {} as never));
+    expect(String(run())).toBe('/admin/login');
     TestBed.inject(AuthService).login('geidis', 'Geidis.123');
-    expect(TestBed.runInInjectionContext(() => authGuard({} as never, {} as never))).toBe(true);
+    expect(run()).toBe(true);
   });
 
-  it('opens the login with Ctrl+Alt+A', () => {
+  it('opens the panel with Ctrl+Alt+A', () => {
     TestBed.createComponent(App);
-    const auth = TestBed.inject(AuthService);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     document.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', ctrlKey: true }));
-    expect(auth.loginOpen()).toBe(false);
+    expect(navigate).not.toHaveBeenCalled();
     document.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', ctrlKey: true, altKey: true }));
-    expect(auth.loginOpen()).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('/admin');
   });
 });

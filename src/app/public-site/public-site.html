@@ -3,7 +3,7 @@
 <!-- ============ NAV ============ -->
 <nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-xl bg-(--plum)/90 border-b border-(--teal)/20">
   <div class="max-w-7xl mx-auto px-5 h-[4.5rem] flex items-center justify-between">
-    <a href="#inicio" (click)="scrollTo($event)" class="flex items-center gap-3 font-display text-xl md:text-2xl tracking-tight font-black">
+    <a href="#inicio" (click)="brandTap($event)" class="flex items-center gap-3 font-display text-xl md:text-2xl tracking-tight font-black">
       @if (media.url(c.business.logo); as logo) {<img [src]="logo" alt="" class="brand-mark">}
       <span class="brand-lockup"><span class="brand-word">{{ c.business.name }}</span><span class="brand-subtitle">{{ c.business.subtitle }}</span></span>
     </a>
@@ -14,7 +14,7 @@
       @if (c.sections.footer) {<a href="#contacto" (click)="scrollTo($event)" class="hover:text-teal transition-colors">{{ c.nav.contact }}</a>}
     </div>
     @if (c.sections.reservations) {
-    <a href="#reservas" (click)="scrollTo($event)" class="bg-coral text-white font-bold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all hover:scale-105 shadow-lg">
+    <a href="#reservas" (click)="scrollTo($event)" class="hidden md:inline-block bg-coral text-white font-bold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all hover:scale-105 shadow-lg">
       {{ c.nav.reserve }}
     </a>
     }
@@ -260,6 +260,16 @@
   <p class="text-center text-xs font-medium mt-10" style="color:#8a5f75">{{ c.footer.legal }}</p>
 </footer>
 }
+
+<nav class="tabbar md:hidden" aria-label="Secciones">
+  @for (tab of tabs(); track tab.id) {
+  <a [href]="'#' + tab.id" (click)="scrollTo($event)" [class.on]="activeSection() === tab.id" [class.main]="tab.id === 'reservas'"
+     [attr.aria-current]="activeSection() === tab.id ? 'location' : null">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="tab.icon"/></svg>
+    <span>{{ tab.label }}</span>
+  </a>
+  }
+</nav>
 
 <!-- WhatsApp flotante -->
 @if (hasWhatsapp()) {

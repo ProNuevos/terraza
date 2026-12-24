@@ -5,6 +5,7 @@ import { filter, map, startWith } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { ContentStore } from '../core/content/content.store';
 import { MediaLibrary } from '../core/content/media.library';
+import { PwaService } from '../core/pwa/pwa.service';
 import { ADMIN_PAGES } from './admin.pages';
 import { ConfirmDialog, ConfirmService } from './shared/confirm';
 
@@ -24,6 +25,13 @@ export class AdminShell {
   protected readonly store = inject(ContentStore);
   protected readonly media = inject(MediaLibrary);
   protected readonly pages = ADMIN_PAGES;
+  protected readonly pwa = inject(PwaService);
+  protected readonly quick = [
+    { path: 'carta', title: 'Carta', icon: 'M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 3c-2 1-3 4-3 7h3v11' },
+    { path: 'portada', title: 'Portada', icon: 'M12 3 3 10v11h6v-6h6v6h6V10z' },
+    { path: 'fotos', title: 'Fotos', icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01' },
+    { path: 'negocio', title: 'Negocio', icon: 'M4 9l1-5h14l1 5M4 9h16M5 9v11h14V9M10 20v-6h4v6' },
+  ];
 
   protected readonly page = toSignal(this.router.events.pipe(
     filter(event => event instanceof NavigationEnd),
@@ -70,7 +78,7 @@ export class AdminShell {
 
   protected logout(): void {
     this.auth.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/admin/login');
   }
 
   private fit(): void {

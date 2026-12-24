@@ -1,32 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { LoginDialog } from './auth/login-dialog';
-import { AuthService } from './core/auth/auth.service';
+import { PwaService } from './core/pwa/pwa.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LoginDialog],
+  imports: [RouterOutlet],
   host: { '(document:keydown)': 'onKey($event)' },
-  template: `
-    <router-outlet />
-    @if (auth.loginOpen()) {
-      <app-login-dialog />
-    }
-  `,
+  template: '<router-outlet />',
 })
 export class App {
-  protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
+  constructor() {
+    inject(PwaService);
+  }
+
   protected onKey(event: KeyboardEvent): void {
-    if (!event.ctrlKey || !event.altKey || event.code !== 'KeyA') {
-      return;
-    }
-    event.preventDefault();
-    if (this.auth.isAuthenticated()) {
+    if (event.ctrlKey && event.altKey && event.code === 'KeyA') {
+      event.preventDefault();
       this.router.navigateByUrl('/admin');
-    } else {
-      this.auth.loginOpen.set(true);
     }
   }
 }

@@ -6,7 +6,6 @@ const SESSION = 'taita.session';
 export class AuthService {
   private readonly state = signal(sessionStorage.getItem(SESSION) === 'active');
   readonly isAuthenticated = this.state.asReadonly();
-  readonly loginOpen = signal(false);
 
   login(user: string, password: string): boolean {
     // Solo local: sin backend estas credenciales son visibles en el código y no protegen nada.

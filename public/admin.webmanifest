@@ -1,0 +1,17 @@
+{
+  "name": "El Taita Admin",
+  "short_name": "Taita Admin",
+  "description": "Panel para administrar la web de El Taita",
+  "lang": "es",
+  "id": "/admin",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#10140f",
+  "theme_color": "#161a15",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

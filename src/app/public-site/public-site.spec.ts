@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { ContentRepository, LocalContentRepository } from '../core/content/content.repository';
 import { ContentStore } from '../core/content/content.store';
 import { MediaStore, MemoryMediaStore } from '../core/content/media.store';
@@ -46,6 +47,16 @@ describe('PublicSite', () => {
     const { element } = await render();
     expect(element.textContent).toContain('Estamos actualizando la carta');
     expect(element.querySelector('#galeria')).toBeNull();
+  });
+
+  it('opens the panel after five quick taps on the brand', async () => {
+    const { element } = await render();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const brand = element.querySelector<HTMLAnchorElement>('nav a[href="#inicio"]')!;
+    for (let tap = 0; tap < 4; tap++) brand.click();
+    expect(navigate).not.toHaveBeenCalled();
+    brand.click();
+    expect(navigate).toHaveBeenCalledWith('/admin');
   });
 
   it('builds the WhatsApp message with the business name and a digits-only number', () => {

@@ -29,7 +29,9 @@ Las fotografías del hero, la galería y las ofertas están en `public/images`. 
 
 ## Panel de administración
 
-- Abrir con `Ctrl+Alt+A`, o entrando a `/admin` (útil en el móvil).
+- En computadora: `Ctrl+Alt+A` o la ruta `/admin`.
+- En teléfono: la ruta `/admin`, o 5 toques seguidos en el logo de la barra superior.
+- Desde `/admin` se puede instalar como app (PWA). La instalación y el uso sin conexión requieren el build de producción servido por HTTPS.
 - Los cambios quedan en borrador hasta pulsar **Publicar cambios**.
 - Todo se guarda en el navegador (`localStorage` e IndexedDB): solo se ve en ese equipo. Descargá un respaldo desde **Respaldo**.
 - El acceso actual no es seguro: las credenciales están en el código hasta que exista el backend.

@@ -1,17 +1,18 @@
-import { afterNextRender, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../core/auth/auth.service';
-import { ContentStore } from '../core/content/content.store';
-import { MediaLibrary } from '../core/content/media.library';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
+import { ContentStore } from '../../core/content/content.store';
+import { MediaLibrary } from '../../core/content/media.library';
+import { PwaService } from '../../core/pwa/pwa.service';
 
 @Component({
-  selector: 'app-login-dialog',
-  templateUrl: './login-dialog.html',
+  imports: [RouterLink],
+  templateUrl: './login.page.html',
 })
-export class LoginDialog {
+export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  protected readonly pwa = inject(PwaService);
   protected readonly media = inject(MediaLibrary);
   protected readonly content = inject(ContentStore).published;
   protected readonly showPassword = signal(false);
@@ -19,7 +20,9 @@ export class LoginDialog {
   protected readonly error = signal('');
 
   constructor() {
-    afterNextRender(() => this.dialog().nativeElement.showModal?.());
+    if (this.auth.isAuthenticated()) {
+      this.router.navigateByUrl('/admin', { replaceUrl: true });
+    }
   }
 
   protected checkCaps(event: KeyboardEvent): void {
@@ -32,11 +35,6 @@ export class LoginDialog {
       this.error.set('Usuario o contraseña incorrectos.');
       return;
     }
-    this.close();
-    this.router.navigateByUrl('/admin');
-  }
-
-  protected close(): void {
-    this.auth.loginOpen.set(false);
+    this.router.navigateByUrl('/admin', { replaceUrl: true });
   }
 }

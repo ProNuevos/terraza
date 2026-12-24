@@ -3,6 +3,7 @@ import { authGuard } from '../core/auth/auth.guard';
 import { AdminShell } from './admin-shell';
 
 export const ADMIN_ROUTES: Routes = [
+  { path: 'login', loadComponent: () => import('./login/login.page').then(m => m.LoginPage) },
   {
     path: '',
     component: AdminShell,

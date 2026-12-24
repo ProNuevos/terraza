@@ -8,6 +8,7 @@
     </nav>
     <div class="ad-side-foot">
       <a routerLink="/">Ver la web</a>
+      @if (pwa.canInstall()) {<button type="button" (click)="pwa.install()">Instalar app</button>}
       <button type="button" (click)="logout()">Cerrar sesión</button>
     </div>
   </aside>
@@ -15,7 +16,6 @@
 
   <div class="ad-main">
     <header class="ad-top">
-      <button type="button" class="ad-btn ad-menu-btn" (click)="menuOpen.set(true)">Menú</button>
       <div class="ad-top-title">
         <h1>{{ page().title }}</h1>
         <p role="status">{{ notice() || (store.hasChanges() ? 'Hay cambios sin publicar' : 'Todo está publicado') }}</p>
@@ -33,6 +33,19 @@
       <router-outlet />
     </main>
   </div>
+
+  <nav class="ad-tabbar" aria-label="Accesos rápidos">
+    @for (entry of quick; track entry.path) {
+      <a [routerLink]="['/admin', entry.path]" routerLinkActive="on" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="entry.icon"/></svg>
+        {{ entry.title }}
+      </a>
+    }
+    <button type="button" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Más
+    </button>
+  </nav>
 
   <section class="ad-preview" aria-label="Vista previa">
     <header>
