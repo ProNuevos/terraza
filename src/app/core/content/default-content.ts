@@ -39,7 +39,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     menuButton: 'Ver el menú',
     whatsappButton: 'Reservar por WhatsApp',
     caption: 'Una noche para disfrutar',
-    background: '/images/restaurant.jpg',
+    background: '/images/taita.jpeg',
     featured: { image: '/images/restaurant.jpg', alt: 'Bar cálido con una amplia selección de bebidas' },
     cards: [
       { image: '/images/negroni.jpg', alt: '' },

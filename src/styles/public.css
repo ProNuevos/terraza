@@ -4,7 +4,7 @@
     --plum:#10140F; --cream:#F4F2E9; --cream2:#E9EBDD; --ink:#20251D;
     --neon-glow:color-mix(in srgb, var(--teal) 32%, transparent);
     --font-body:'Inter',system-ui,sans-serif; --font-display:'Fraunces',Georgia,serif;
-    --hero-image:url('/images/restaurant.jpg');
+    --hero-image:url('/images/taita.jpeg');
   }
   *{ -webkit-tap-highlight-color:transparent; }
   html { scroll-behavior:smooth; }
@@ -198,8 +198,8 @@
 
 .hero {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--plum) 96%, transparent) 0%, color-mix(in srgb, var(--plum) 88%, transparent) 47%, color-mix(in srgb, var(--plum) 26%, transparent) 100%),
-    linear-gradient(0deg, color-mix(in srgb, var(--plum) 42%, transparent), transparent 52%),
+    linear-gradient(90deg, color-mix(in srgb, var(--plum) 86%, transparent) 0%, color-mix(in srgb, var(--plum) 70%, transparent) 47%, color-mix(in srgb, var(--plum) 12%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--plum) 30%, transparent), transparent 52%),
     var(--hero-image) center 48% / cover,
     var(--plum);
   color: #fff;
