@@ -1,0 +1,9 @@
+{
+  "name": "el-taita",
+  "compatibility_date": "2026-12-24",
+  "main": "cloudflare/worker.js",
+  "assets": {
+    "directory": "./dist/bar-la-terraza/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
