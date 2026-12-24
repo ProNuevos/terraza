@@ -414,3 +414,12 @@
   transform: translateY(-2px);
 }
 }
+
+@layer components {
+  .rich [data-block] { display: block; }
+  .rich p + p { margin-top: .75em; }
+  .rich p:empty::before, .rich [data-block]:empty::before { content: "\00a0"; }
+  .rich ul { list-style: disc; padding-left: 1.25em; }
+  .rich ol { list-style: decimal; padding-left: 1.25em; }
+  .rich a { text-decoration: underline; }
+}
