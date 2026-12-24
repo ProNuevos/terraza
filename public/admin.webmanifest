@@ -1,7 +1,7 @@
 {
-  "name": "El Taita Admin",
-  "short_name": "Taita Admin",
-  "description": "Panel para administrar la web de El Taita",
+  "name": "El Taita",
+  "short_name": "El Taita",
+  "description": "El Taita: cafetería, restaurante y parrilla",
   "lang": "es",
   "id": "/admin",
   "start_url": "/admin",
