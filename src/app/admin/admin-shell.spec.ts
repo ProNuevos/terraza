@@ -3,6 +3,8 @@ import { provideRouter, Router } from '@angular/router';
 import { ContentRepository, LocalContentRepository } from '../core/content/content.repository';
 import { MediaStore, MemoryMediaStore } from '../core/content/media.store';
 import { AdminShell } from './admin-shell';
+import { ContentStore } from '../core/content/content.store';
+import { DialogService } from './shared/dialog.service';
 
 describe('AdminShell', () => {
   beforeEach(() => {
@@ -36,6 +38,28 @@ describe('AdminShell', () => {
     expect(fixture.componentInstance.collapsed()).toBe(false);
     await TestBed.inject(Router).navigateByUrl('/admin/carta');
     expect(fixture.componentInstance.drawerOpen()).toBe(false);
+  });
+
+  it('publishes and discards only after confirming', async () => {
+    let answer = false;
+    TestBed.overrideProvider(DialogService, { useValue: { confirm: async () => answer, success: () => {}, saved: async () => {}, error: () => {} } });
+    const fixture = TestBed.createComponent(AdminShell);
+    const store = TestBed.inject(ContentStore);
+    const click = async (selector: string) => {
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(selector)!.click();
+      await fixture.whenStable();
+    };
+    await store.update(draft => draft.business.name = 'Otro');
+    await fixture.whenStable();
+
+    await click('.ad-publish-btn');
+    await click('.ad-publish .ad-btn-ghost');
+    expect(store.published().business.name).not.toBe('Otro');
+    expect(store.draft().business.name).toBe('Otro');
+
+    answer = true;
+    await click('.ad-publish-btn');
+    expect(store.published().business.name).toBe('Otro');
   });
 
   it('switches the preview between phone and desktop frames', async () => {

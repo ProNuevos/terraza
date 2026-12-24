@@ -1,0 +1,43 @@
+/* Unlayered on purpose: SweetAlert2 injects unlayered CSS, which would beat anything inside @layer. */
+.swal2-container { font-family: 'Inter', system-ui, sans-serif; }
+.swal2-container.swal2-backdrop-show:not(.swal2-toast-shown) { background: rgba(4, 7, 3, .74); backdrop-filter: blur(6px); }
+
+.swal2-popup.tx-popup { --tone: #72F34A; --on-tone: #0B1707; --glow: rgba(114, 243, 74, .45); width: min(26rem, calc(100vw - 2rem)); padding: 1.75rem 1.5rem 1.5rem; border: 1px solid #2B3626; border-top: 3px solid var(--tone); border-radius: 1.25rem; background: radial-gradient(120% 80% at 50% 0, #1f2a1a, #141A12 60%); color: #EEF4EA; box-shadow: 0 40px 90px -30px #000, 0 0 60px -34px var(--tone); }
+.swal2-popup.tx-popup.tx-danger { --tone: #FF6A45; --on-tone: #230804; --glow: rgba(255, 106, 69, .45); }
+.tx-popup .swal2-icon { margin: 0 auto .25rem; border-color: var(--tone); color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); box-shadow: 0 0 30px -6px var(--glow); }
+.tx-popup .swal2-icon.swal2-question { border-color: var(--tone); color: var(--tone); }
+.tx-popup.tx-danger .swal2-icon.swal2-warning { --tone: #FFC928; --glow: rgba(255, 201, 40, .4); }
+.tx-popup .swal2-icon.swal2-error { border-color: var(--tone); }
+.tx-popup .swal2-icon [class^='swal2-x-mark-line'] { background: var(--tone); }
+.tx-popup .swal2-title { padding: 1rem 0 0; color: #EEF4EA; font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.tx-popup .swal2-html-container { margin: .6rem 0 0; padding: 0; color: #9BAA93; font-size: .925rem; line-height: 1.55; overflow-wrap: anywhere; }
+.tx-popup .swal2-actions { flex-wrap: nowrap; gap: .65rem; width: 100%; margin: 1.5rem 0 0; }
+.tx-popup .tx-btn { flex: 1; min-height: 2.9rem; padding: .6rem 1rem; border: 1px solid transparent; border-radius: .75rem; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s, box-shadow .2s, translate .1s; }
+.tx-popup .tx-btn:active { translate: 0 1px; }
+.tx-popup .tx-btn:focus-visible { outline: 2px solid #EEF4EA; outline-offset: 2px; }
+.tx-popup .tx-confirm { background: var(--tone); color: var(--on-tone); box-shadow: 0 10px 28px -12px var(--tone); }
+.tx-popup .tx-confirm:hover { box-shadow: 0 0 26px -4px var(--glow); filter: brightness(1.1); }
+.tx-popup .tx-cancel { border-color: #2B3626; background: #1C2419; color: #EEF4EA; }
+.tx-popup .tx-cancel:hover { border-color: #9BAA93; background: #232D1F; }
+
+.swal2-popup.swal2-toast.tx-toast { align-items: center; padding: .75rem 1rem; border: 1px solid #2B3626; border-radius: .9rem; background: #1C2419; box-shadow: 0 18px 40px -18px #000, 0 0 30px -16px #72F34A; }
+.tx-toast .swal2-title { margin: .25rem .65rem; color: #EEF4EA; font-size: .875rem; font-weight: 600; line-height: 1.35; }
+.tx-toast .swal2-icon.swal2-success { border-color: #72F34A; color: #72F34A; }
+.tx-toast .swal2-success-ring { border-color: rgba(114, 243, 74, .35) !important; }
+.tx-toast [class^='swal2-success-line'] { background: #72F34A !important; }
+.tx-toast [class^='swal2-success-circular-line'], .tx-toast .swal2-success-fix { background: transparent !important; }
+.tx-toast .swal2-timer-progress-bar { background: #72F34A; }
+
+.tx-in { animation: tx-in .24s cubic-bezier(.2, .9, .3, 1.2); }
+.tx-out { animation: tx-out .14s ease-in forwards; }
+@keyframes tx-in { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+@keyframes tx-out { to { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+@media (max-width: 479px) {
+  .tx-popup .swal2-actions { flex-direction: column-reverse; }
+  .tx-popup .tx-btn { flex: none; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-in, .tx-out, .tx-popup .swal2-icon, .tx-popup .swal2-icon * { animation: none !important; }
+}

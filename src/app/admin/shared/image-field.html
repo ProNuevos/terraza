@@ -6,7 +6,7 @@
     <span class="ad-label">{{ label() }}</span>
     <div class="ad-actions">
       <button type="button" class="ad-btn ad-btn-small" (click)="show()">{{ value() ? 'Cambiar foto' : 'Elegir foto' }}</button>
-      @if (value()) {<button type="button" class="ad-btn ad-btn-small ad-btn-ghost" (click)="valueChange.emit('')">Quitar</button>}
+      @if (value()) {<button type="button" class="ad-btn ad-btn-small ad-btn-ghost" (click)="remove()">Quitar</button>}
     </div>
     @if (alt() !== null) {
       <app-text-field label="Descripción de la foto" [value]="alt()!" (valueChange)="altChange.emit($event)" />
@@ -23,7 +23,6 @@
     {{ busy() ? 'Subiendo…' : 'Subir foto' }}
     <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" [disabled]="busy()" (change)="upload($event)">
   </label>
-  @if (error()) {<p class="ad-error" role="alert">{{ error() }}</p>}
   @if (open()) {
     <div class="ad-picker-grid">
       @for (item of media.items(); track item.id) {

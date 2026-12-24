@@ -75,7 +75,6 @@
   .ad-content > router-outlet + * { display: flex; flex-direction: column; gap: 1.25rem; max-width: 60rem; margin-inline: auto; }
   .ad-intro { max-width: 60rem; margin: 0 auto 1rem; }
   .ad-top-burger, .ad-preview-btn, .ad-preview-close, .ad-scrim { display: none; }
-  .ad-toast { position: fixed; bottom: 1.25rem; left: 50%; z-index: 60; translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.2rem; border: 1px solid var(--a-green); border-radius: .75rem; background: var(--a-raised); font-size: .875rem; font-weight: 600; box-shadow: var(--a-glow); }
 
   .collapsed .ad-side { padding-inline: .6rem; }
   .collapsed .ad-side-head { justify-content: center; }
@@ -129,9 +128,6 @@
 
   .ad-dialog { margin: auto; padding: 1.35rem; border: 1px solid var(--a-line); border-radius: 1.1rem; background: var(--a-panel); box-shadow: 0 30px 80px -20px #000; }
   .ad-dialog::backdrop { background: rgba(4, 7, 3, .72); backdrop-filter: blur(4px); }
-  .ad-confirm { width: min(26rem, calc(100vw - 2rem)); }
-  .ad-confirm p { margin-bottom: 1.25rem; }
-  .ad-confirm .ad-actions { justify-content: flex-end; }
   .ad-picker { width: min(48rem, calc(100vw - 2rem)); max-height: 85dvh; }
   .ad-picker header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .85rem; font-weight: 700; }
   .ad-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .6rem; margin-top: 1rem; }
@@ -235,7 +231,6 @@
     .ad-publish .ad-btn { flex: 1; min-height: 2.75rem; padding-inline: .4rem; }
     .ad-content { padding: .75rem .75rem calc(5.5rem + env(safe-area-inset-bottom)); }
     .ad-card { padding: 1rem; }
-    .ad-toast { bottom: calc(5rem + env(safe-area-inset-bottom)); }
     .ad-toolbar { flex-wrap: nowrap; overflow-x: auto; }
     .ad-tools { flex: none; flex-wrap: nowrap; }
     .ad-toolbar button { flex: none; width: 2.5rem; height: 2.5rem; }

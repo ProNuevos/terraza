@@ -80,9 +80,15 @@ export class AppearancePage extends EditorPage {
   protected readonly activePalette = computed(() => this.palettes.find(palette =>
     this.colors.every(({ key }) => palette.colors[key].toLowerCase() === this.c().theme[key].toLowerCase()))?.name);
 
-  protected apply(palette: (typeof this.palettes)[number]): void {
-    const { headingFont, bodyFont } = this.c().theme;
-    this.set('theme', { ...palette.colors, headingFont, bodyFont });
+  protected async apply(palette: (typeof this.palettes)[number]): Promise<void> {
+    const accepted = await this.dialog.confirm({
+      title: `¿Aplicar la paleta "${palette.name}"?`, text: 'Reemplaza los colores del borrador.', action: 'Aplicar', tone: 'primary',
+    });
+    if (accepted) {
+      const { headingFont, bodyFont } = this.c().theme;
+      this.set('theme', { ...palette.colors, headingFont, bodyFont });
+      await this.dialog.saved('Paleta aplicada');
+    }
   }
 
   protected setHex(key: string, field: HTMLInputElement): void {

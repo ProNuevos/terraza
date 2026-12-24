@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { ContentRepository, LocalContentRepository } from '../../core/content/content.repository';
 import { ContentStore } from '../../core/content/content.store';
+import { DialogService } from '../shared/dialog.service';
 import { AppearancePage } from './appearance.page';
 
 describe('AppearancePage', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [{ provide: ContentRepository, useClass: LocalContentRepository }] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ContentRepository, useClass: LocalContentRepository },
+        { provide: DialogService, useValue: { confirm: async () => true, saved: async () => {} } },
+      ],
+    });
   });
 
   it('applies a palette keeping the fonts and ignores invalid codes', async () => {

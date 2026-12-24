@@ -13,6 +13,11 @@ export class ContentStore {
   readonly published = this.publishedState.asReadonly();
   readonly hasChanges = computed(() => JSON.stringify(this.draft()) !== JSON.stringify(this.published()));
   readonly error = signal('');
+  private lastWrite = Promise.resolve(true);
+
+  settled(): Promise<boolean> {
+    return this.lastWrite;
+  }
 
   async init(): Promise<void> {
     const published = await this.read('published') ?? structuredClone(DEFAULT_CONTENT);
@@ -59,7 +64,11 @@ export class ContentStore {
     }
   }
 
-  private async write(action: () => Promise<void>): Promise<boolean> {
+  private write(action: () => Promise<void>): Promise<boolean> {
+    return this.lastWrite = this.attempt(action);
+  }
+
+  private async attempt(action: () => Promise<void>): Promise<boolean> {
     try {
       await action();
       this.error.set('');

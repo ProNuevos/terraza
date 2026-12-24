@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { MediaItem, MediaLibrary } from '../../core/content/media.library';
-import { ConfirmService } from '../shared/confirm';
+import { DialogService } from '../shared/dialog.service';
 
 @Component({
   template: `
@@ -12,7 +12,6 @@ import { ConfirmService } from '../shared/confirm';
           <input type="file" class="sr-only" multiple accept="image/jpeg,image/png,image/webp" [disabled]="busy()" (change)="upload($event)">
         </label>
       </header>
-      @if (error()) {<p class="ad-error" role="alert">{{ error() }}</p>}
       <div class="ad-grid">
         @for (item of media.items(); track item.id) {
           <article class="ad-item ad-photo">
@@ -36,12 +35,11 @@ import { ConfirmService } from '../shared/confirm';
 })
 export class PhotosPage {
   protected readonly media = inject(MediaLibrary);
-  private readonly confirm = inject(ConfirmService);
+  private readonly dialog = inject(DialogService);
   protected readonly busy = signal(false);
-  protected readonly error = signal('');
 
   protected async upload(event: Event): Promise<void> {
-    await this.run(event, async files => {
+    await this.run(event, 'Fotos subidas', async files => {
       for (const file of files) {
         await this.media.upload(file);
       }
@@ -49,31 +47,31 @@ export class PhotosPage {
   }
 
   protected async replace(item: MediaItem, event: Event): Promise<void> {
-    await this.run(event, files => this.media.replace(item.id, files[0]));
+    await this.run(event, 'Foto reemplazada', files => this.media.replace(item.id, files[0]));
   }
 
   protected async remove(item: MediaItem): Promise<void> {
-    if (await this.confirm.ask(`¿Borrar la foto "${item.name}"?`)) {
-      await this.attempt(() => this.media.remove(item.id));
+    if (await this.dialog.confirm({ title: '¿Borrar esta foto?', text: item.name, action: 'Borrar' })) {
+      await this.attempt('Foto borrada', () => this.media.remove(item.id));
     }
   }
 
-  private async run(event: Event, action: (files: File[]) => Promise<void>): Promise<void> {
+  private async run(event: Event, done: string, action: (files: File[]) => Promise<void>): Promise<void> {
     const field = event.target as HTMLInputElement;
     const files = [...field.files ?? []];
     field.value = '';
     if (files.length) {
-      await this.attempt(() => action(files));
+      await this.attempt(done, () => action(files));
     }
   }
 
-  private async attempt(action: () => Promise<void>): Promise<void> {
+  private async attempt(done: string, action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
-    this.error.set('');
     try {
       await action();
+      this.dialog.success(done);
     } catch (error) {
-      this.error.set(error instanceof Error ? error.message : 'No se pudo completar la operación.');
+      this.dialog.error('No se pudo completar', error instanceof Error ? error.message : 'Probá de nuevo.');
     } finally {
       this.busy.set(false);
     }

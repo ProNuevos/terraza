@@ -1,6 +1,7 @@
 import { Component, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { BUILTIN_IMAGES, ImageRef } from '../../core/content/content.model';
 import { MediaLibrary } from '../../core/content/media.library';
+import { DialogService } from './dialog.service';
 import { TextField } from './text-field';
 
 @Component({
@@ -18,13 +19,12 @@ export class ImageField {
 
   protected readonly media = inject(MediaLibrary);
   protected readonly builtin = BUILTIN_IMAGES;
-  protected readonly error = signal('');
+  private readonly dialogs = inject(DialogService);
   protected readonly busy = signal(false);
   protected readonly open = signal(false);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   protected show(): void {
-    this.error.set('');
     this.open.set(true);
     this.dialog().nativeElement.showModal?.();
   }
@@ -37,6 +37,14 @@ export class ImageField {
   protected pick(ref: ImageRef): void {
     this.valueChange.emit(ref);
     this.close();
+    void this.dialogs.saved('Foto cambiada');
+  }
+
+  protected async remove(): Promise<void> {
+    if (await this.dialogs.confirm({ title: '¿Quitar esta foto?', text: this.label(), action: 'Quitar' })) {
+      this.valueChange.emit('');
+      await this.dialogs.saved('Foto quitada');
+    }
   }
 
   protected async upload(event: Event): Promise<void> {
@@ -50,7 +58,7 @@ export class ImageField {
     try {
       this.pick(await this.media.upload(file));
     } catch (error) {
-      this.error.set(error instanceof Error ? error.message : 'No se pudo subir la imagen.');
+      this.dialogs.error('No se pudo subir la foto', error instanceof Error ? error.message : 'Probá con otra imagen.');
     } finally {
       this.busy.set(false);
     }

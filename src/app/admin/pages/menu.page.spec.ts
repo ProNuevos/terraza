@@ -2,16 +2,19 @@ import { TestBed } from '@angular/core/testing';
 import { ContentRepository, LocalContentRepository } from '../../core/content/content.repository';
 import { ContentStore } from '../../core/content/content.store';
 import { MediaStore, MemoryMediaStore } from '../../core/content/media.store';
-import { ConfirmService } from '../shared/confirm';
+import { DialogService } from '../shared/dialog.service';
 import { MenuPage } from './menu.page';
 
 describe('MenuPage', () => {
+  let answer = true;
+
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         { provide: ContentRepository, useClass: LocalContentRepository },
         { provide: MediaStore, useClass: MemoryMediaStore },
+        { provide: DialogService, useValue: { confirm: async () => answer, saved: async () => {} } },
       ],
     });
   });
@@ -20,7 +23,6 @@ describe('MenuPage', () => {
     const fixture = TestBed.createComponent(MenuPage);
     const element = fixture.nativeElement as HTMLElement;
     const store = TestBed.inject(ContentStore);
-    const confirm = TestBed.inject(ConfirmService);
     const click = async (selector: string) => {
       element.querySelector<HTMLButtonElement>(selector)!.click();
       await fixture.whenStable();
@@ -34,13 +36,10 @@ describe('MenuPage', () => {
     expect(categories()[5].items[0].name).toBe('Nuevo producto');
 
     await click('.ad-remove-item');
-    confirm.answer(true);
-    await fixture.whenStable();
     expect(categories()[5].items).toEqual([]);
 
+    answer = false;
     await click('.ad-remove-category');
-    confirm.answer(false);
-    await fixture.whenStable();
     expect(categories().length).toBe(6);
 
     await click('.ad-tabs button');
