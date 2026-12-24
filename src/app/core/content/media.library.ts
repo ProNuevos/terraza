@@ -10,7 +10,9 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 @Injectable({ providedIn: 'root' })
 export class ImageProcessor {
   async process(file: Blob): Promise<Blob> {
-    const bitmap = await createImageBitmap(file);
+    const bitmap = await createImageBitmap(file).catch(() => {
+      throw new Error('El archivo no es una imagen válida o está dañado.');
+    });
     const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(bitmap.width * scale);

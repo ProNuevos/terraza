@@ -185,19 +185,28 @@
   .dev-browser span { width: 520px; margin: 0 auto; padding: 5px 16px; border-radius: 9px; background: #15181b; color: #b8bfb4; font-size: 15px; text-align: center; }
   .dev-stand { width: 260px; height: 84px; background: linear-gradient(#3a3f45, #1c1f23); clip-path: polygon(34% 0, 66% 0, 70% 82%, 100% 90%, 100% 100%, 0 100%, 0 90%, 30% 82%); }
 
-  .login-page { display: grid; place-items: center; min-height: 100dvh; padding: 1rem; background: radial-gradient(circle at 50% 30%, #1d2a19, var(--a-bg) 70%); }
-  .login { display: grid; grid-template-columns: 1.15fr 1fr; width: min(54rem, 100%); overflow: hidden; border: 1px solid var(--a-line); border-radius: 1.5rem; background: var(--a-panel); box-shadow: 0 50px 100px -40px #000, 0 0 60px -30px rgba(114, 243, 74, .5); }
-  .login-art { min-height: 30rem; background: url('/images/taita.jpeg') center / cover; }
-  .login-form { display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-width: 0; padding: 2.25rem 2rem; }
+  .login-page { display: grid; place-items: center; min-height: 100dvh; padding: 1.25rem; background: radial-gradient(circle at 50% 30%, #1d2a19, var(--a-bg) 70%); }
+  .login { display: grid; grid-template-columns: 1.5fr 1fr; width: min(70rem, 100%); min-height: min(34rem, calc(100dvh - 2.5rem)); overflow: hidden; border: 1px solid var(--a-line); border-radius: 1.5rem; background: var(--a-panel); box-shadow: 0 50px 100px -40px #000, 0 0 70px -30px rgba(114, 243, 74, .5); }
+  .login-art { position: relative; display: grid; place-items: center; overflow: hidden; background: #060905; }
+  .login-art-back { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(30px) brightness(.5) saturate(1.35); }
+  .login-art-sign { position: relative; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; -webkit-mask-image: linear-gradient(transparent, #000 3%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 3%, #000 95%, transparent); filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .7)); }
+  .login-form { display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-width: 0; padding: 2.25rem 2.25rem; }
   .login-back { align-self: flex-start; color: var(--a-muted); font-size: .8rem; font-weight: 600; }
+  .login-back:hover { color: var(--a-text); }
   .login-brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; }
   .login-brand img { width: 2.75rem; height: 2.75rem; border: 2px solid var(--a-green); border-radius: 50%; object-fit: cover; box-shadow: var(--a-glow); }
-  .login-form h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; font-weight: 700; line-height: 1.15; }
+  .login-form h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.85rem; font-weight: 700; line-height: 1.15; }
   .login-form h2 + p { margin-top: -.6rem; }
-  .login-password { position: relative; display: block; }
-  .login-password .ad-input { padding-right: 5rem; }
-  .login-password button { position: absolute; top: 50%; right: .6rem; translate: 0 -50%; color: var(--a-green); font-size: .75rem; font-weight: 700; cursor: pointer; }
-  .login-submit { min-height: 3rem; font-size: .95rem; }
+  .login-input { position: relative; display: block; }
+  .login-input > .ad-ico { position: absolute; top: 50%; left: .95rem; translate: 0 -50%; color: var(--a-muted); pointer-events: none; }
+  .login-input:focus-within > .ad-ico { color: var(--a-green); }
+  .login-input .ad-input { min-height: 3.15rem; padding-left: 2.85rem; border-radius: .8rem; }
+  .login-password .ad-input { padding-right: 3.25rem; }
+  .login-password button { position: absolute; top: 50%; right: .35rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; translate: 0 -50%; border-radius: .6rem; color: var(--a-muted); cursor: pointer; }
+  .login-password button:hover { background: var(--a-raised); color: var(--a-green); }
+  .login-submit { min-height: 3.15rem; border-radius: .8rem; font-size: 1rem; box-shadow: 0 12px 30px -14px var(--a-green); }
+  .login-form.shake { animation: login-shake .4s ease; }
+  @keyframes login-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 
   @media (max-width: 1279px) {
     .admin, .admin.wide-preview { grid-template-columns: var(--side) minmax(0, 1fr); }
@@ -238,9 +247,11 @@
     .ad-btn-small { min-height: 2.5rem; }
     .ad-icon { min-width: 2.5rem; }
     .ad-preview { padding: .5rem; }
-    .login { grid-template-columns: minmax(0, 1fr); }
-    .login-art { min-height: 0; aspect-ratio: 16 / 9; }
-    .login-form { padding: 1.5rem 1.25rem; }
+    .login-page { display: flex; flex-direction: column; padding: 0; background: var(--a-panel); }
+    .login { display: flex; flex: 1; flex-direction: column; width: 100%; min-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    .login-art { flex: none; width: 100%; max-height: 62dvh; aspect-ratio: 3 / 2; }
+    .login-art-sign { height: 100%; }
+    .login-form { position: relative; z-index: 1; flex: 1; justify-content: flex-start; width: 100%; max-width: 30rem; margin: -1rem auto 0; padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(114, 243, 74, .35); border-radius: 1.5rem 1.5rem 0 0; background: var(--a-panel); box-shadow: 0 -18px 40px -20px rgba(114, 243, 74, .35); }
   }
 
   @media (max-width: 379px) {
@@ -248,7 +259,14 @@
     .ad-publish .ad-btn .ad-ico { display: none; }
   }
 
+  @media (min-width: 768px) and (max-height: 620px) {
+    .login-art { place-content: start; }
+    .login-form { gap: .65rem; padding-block: 1rem; }
+    .login-brand { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .login-form.shake { animation: none; }
     .admin, .ad-side, .ad-check input, .ad-check input::after { transition: none; }
   }
 }

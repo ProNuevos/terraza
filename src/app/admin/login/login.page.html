@@ -1,7 +1,11 @@
 <main class="login-page">
 <section class="login" aria-labelledby="login-title">
-  <div class="login-art" role="img" [attr.aria-label]="content().business.name"></div>
-  <form class="login-form" (submit)="submit($event, user.value, password.value)" novalidate>
+  <div class="login-art" role="img" [attr.aria-label]="'Letrero de ' + content().business.name">
+    <img class="login-art-back" src="/images/taita.jpeg" alt="">
+    <img class="login-art-sign" src="/images/taita.jpeg" alt="">
+  </div>
+  <form class="login-form" [class.shake]="shaking()" (animationend)="shaking.set(false)"
+        (submit)="submit($event, user.value, password.value)" novalidate>
     <a class="login-back" routerLink="/">← Volver a la web</a>
     <div class="login-brand">
       @if (media.url(content().business.logo); as logo) {<img [src]="logo" alt="">}
@@ -12,19 +16,24 @@
 
     <label class="ad-field">
       <span>Usuario</span>
-      <input #user class="ad-input" autocomplete="username" autocapitalize="none" spellcheck="false" required (input)="error.set('')">
-    </label>
-
-    <label class="ad-field">
-      <span>Contraseña</span>
-      <span class="login-password">
-        <input #password class="ad-input" [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password" required
-               (input)="error.set('')" (keydown)="checkCaps($event)" (keyup)="checkCaps($event)">
-        <button type="button" [attr.aria-pressed]="showPassword()" (click)="showPassword.set(!showPassword())">
-          {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
-        </button>
+      <span class="login-input">
+        <app-icon name="user" />
+        <input #user class="ad-input" autocomplete="username" autocapitalize="none" spellcheck="false" required (input)="error.set('')">
       </span>
     </label>
+
+    <div class="ad-field">
+      <label class="ad-label" for="login-password">Contraseña</label>
+      <span class="login-input login-password">
+        <app-icon name="lock" />
+        <input #password id="login-password" class="ad-input" [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password" required
+               (input)="error.set('')" (keydown)="checkCaps($event)" (keyup)="checkCaps($event)">
+        <button type="button" [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                [attr.title]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'" (click)="showPassword.set(!showPassword())">
+          <app-icon [name]="showPassword() ? 'eyeOff' : 'eye'" />
+        </button>
+      </span>
+    </div>
 
     @if (capsLock()) {<p class="ad-muted" role="status">Bloq Mayús está activado.</p>}
     @if (error()) {<p class="ad-error" role="alert">{{ error() }}</p>}
@@ -32,7 +41,7 @@
     <button type="submit" class="ad-btn ad-btn-primary login-submit">Entrar</button>
 
     @if (pwa.canInstall()) {
-      <button type="button" class="ad-btn" (click)="pwa.install()">Instalar app en este dispositivo</button>
+      <button type="button" class="ad-btn" (click)="pwa.install()"><app-icon name="install" />Instalar app en este dispositivo</button>
     } @else if (pwa.iosHint) {
       <p class="ad-muted">Para instalarla en iPhone: tocá Compartir y luego “Agregar a inicio”.</p>
     }

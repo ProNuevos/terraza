@@ -28,7 +28,9 @@ export class DialogService {
   }
 
   success(title: string): void {
-    if (Swal.isVisible() && !Swal.getPopup()?.classList.contains('swal2-toast')) {
+    const open = Swal.isVisible() ? Swal.getPopup() : null;
+    // A confirm that is still playing its exit animation counts as visible, but must not swallow the toast.
+    if (open && !open.matches('.swal2-toast, .tx-out')) {
       return;
     }
     void Swal.fire({
