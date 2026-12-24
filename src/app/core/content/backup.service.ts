@@ -1,4 +1,5 @@
 import { inject, Injectable } from '@angular/core';
+import { newId } from './content.model';
 import { ContentStore } from './content.store';
 import { MediaLibrary } from './media.library';
 import { MediaRecord } from './media.store';
@@ -29,12 +30,23 @@ export class BackupService {
     if (!content || !Array.isArray(data.media)) {
       throw new Error(INVALID);
     }
-    const records = data.media.map(toRecord);
+    const records: MediaRecord[] = data.media.map(toRecord);
+    const existing = new Map((await this.media.records()).map(record => [record.id, record]));
+    let json = JSON.stringify(content);
     for (const record of records) {
+      const current = existing.get(record.id);
+      if (current && await toDataUrl(current.blob) === await toDataUrl(record.blob)) {
+        continue;
+      }
+      if (current) {
+        const id = newId();
+        json = json.replaceAll(`"media:${record.id}"`, `"media:${id}"`);
+        record.id = id;
+      }
       await this.media.restore(record);
     }
     await this.media.init();
-    await this.store.replaceDraft(content);
+    await this.store.replaceDraft(JSON.parse(json));
   }
 }
 
@@ -49,7 +61,7 @@ function toDataUrl(blob: Blob): Promise<string> {
 
 function toRecord(entry: { id?: unknown; name?: unknown; createdAt?: unknown; dataUrl?: unknown }): MediaRecord {
   const match = typeof entry?.dataUrl === 'string' ? /^data:(image\/(?:jpeg|png|webp));base64,([\w+/=]*)$/.exec(entry.dataUrl) : null;
-  if (!match || typeof entry.id !== 'string') {
+  if (!match || typeof entry.id !== 'string' || !/^[\w-]+$/.test(entry.id)) {
     throw new Error(INVALID);
   }
   const bytes = Uint8Array.from(atob(match[2]), char => char.charCodeAt(0));
