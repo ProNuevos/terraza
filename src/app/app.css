@@ -15,10 +15,11 @@
 
 .hero {
   background:
-    radial-gradient(ellipse at 13% 12%, rgba(255, 176, 32, .27) 0%, transparent 38%),
-    radial-gradient(ellipse at 89% 23%, rgba(255, 92, 57, .18) 0%, transparent 37%),
-    radial-gradient(ellipse at 75% 88%, rgba(14, 131, 136, .16) 0%, transparent 38%),
-    linear-gradient(135deg, #fff8ef 0%, #ffe8d4 55%, #ffddd1 100%);
+    linear-gradient(90deg, rgba(10, 14, 10, .96) 0%, rgba(10, 14, 10, .88) 47%, rgba(10, 14, 10, .26) 100%),
+    linear-gradient(0deg, rgba(10, 14, 10, .42), transparent 52%),
+    url('/images/restaurant.jpg') center 48% / cover,
+    #10140f;
+  color: #fff;
 }
 
 .hero-layout {
@@ -49,9 +50,9 @@
   position: absolute;
   z-index: -1;
   inset: 9% 0 3% 13%;
-  border: 1px solid rgba(61, 29, 46, .1);
+  border: 1px solid rgba(114, 243, 74, .4);
   border-radius: 48% 52% 41% 59% / 47% 39% 61% 53%;
-  background: rgba(255, 255, 255, .25);
+  background: rgba(114, 243, 74, .045);
   content: "";
   transform: rotate(-9deg);
 }
@@ -62,9 +63,9 @@
   right: 5%;
   width: 83%;
   height: 86%;
-  border: 10px solid rgba(255, 255, 255, .92);
+  border: 8px solid rgba(16, 20, 15, .88);
   border-radius: 2.5rem 2.5rem 8rem 2.5rem;
-  box-shadow: 0 30px 70px -28px rgba(61, 29, 46, .38);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .72), 0 0 32px rgba(114, 243, 74, .14);
   object-fit: cover;
   transform: rotate(2deg);
 }
@@ -75,10 +76,10 @@
   width: clamp(100px, 14vw, 154px);
   aspect-ratio: 1;
   overflow: hidden;
-  border: 7px solid #fff;
+  border: 5px solid #11160f;
   border-radius: 1.35rem;
-  background: #fff;
-  box-shadow: 0 18px 42px -18px rgba(61, 29, 46, .45);
+  background: #11160f;
+  box-shadow: 0 18px 42px -18px rgba(0, 0, 0, .7), 0 0 18px rgba(114, 243, 74, .14);
 }
 
 .hero-photo-card img {
@@ -115,11 +116,11 @@
   align-items: center;
   gap: .6rem;
   padding: .8rem 1.15rem;
-  border: 1px solid rgba(255, 255, 255, .75);
+  border: 1px solid rgba(114, 243, 74, .35);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .92);
-  box-shadow: 0 12px 35px -20px rgba(61, 29, 46, .45);
-  color: var(--plum);
+  background: rgba(15, 20, 14, .94);
+  box-shadow: 0 12px 35px -20px rgba(0, 0, 0, .65);
+  color: #f7f5ed;
   font-size: .75rem;
   font-weight: 800;
   letter-spacing: .08em;
@@ -138,9 +139,9 @@
 .atmosphere-image {
   display: block;
   width: 100%;
-  border-radius: 1.5rem;
+  border-radius: .9rem;
   object-fit: cover;
-  box-shadow: 0 22px 48px -28px rgba(61, 29, 46, .4);
+  box-shadow: 0 22px 48px -28px rgba(16, 20, 15, .5);
   transition: transform .45s ease, box-shadow .45s ease;
 }
 
@@ -160,7 +161,7 @@
 
 .atmosphere-image {
   height: 300px;
-  border-radius: 1.75rem;
+  border-radius: .9rem;
 }
 
 .atmosphere-image-raised {
@@ -169,14 +170,17 @@
 
 .menu-card {
   overflow: hidden;
-  border: 1px solid rgba(61, 29, 46, .08);
-  border-radius: 1.35rem;
-  box-shadow: 0 12px 30px -20px rgba(61, 29, 46, .38);
+  border: 1px solid rgba(16, 20, 15, .08);
+  border-radius: .85rem;
+  background: #fffdf7;
+  box-shadow: 0 12px 30px -20px rgba(16, 20, 15, .3);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
 
 .menu-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 24px 42px -22px rgba(61, 29, 46, .42);
+  border-color: var(--teal-dark);
+  box-shadow: 0 24px 42px -22px rgba(16, 20, 15, .36);
 }
 
 .menu-card-image-wrap {
@@ -225,68 +229,4 @@
 
 .tab-btn.active {
   transform: translateY(-2px);
-}
-
-@media (max-width: 1023px) {
-  .hero-layout {
-    min-height: auto;
-  }
-
-  .hero-visual {
-    width: min(100%, 520px);
-    height: 440px;
-  }
-}
-
-@media (max-width: 639px) {
-  .hero-title {
-    font-size: clamp(3.1rem, 14vw, 5rem);
-  }
-
-  .hero-visual {
-    height: 340px;
-  }
-
-  .hero-featured-image {
-    right: 4%;
-    width: 86%;
-    height: 84%;
-    border-width: 7px;
-    border-radius: 2rem 2rem 5.5rem 2rem;
-  }
-
-  .hero-photo-card {
-    border-width: 5px;
-    border-radius: 1rem;
-  }
-
-  .hero-image-caption {
-    right: 8%;
-    padding: .65rem .9rem;
-    font-size: .62rem;
-  }
-
-  .atmosphere-image {
-    height: 230px;
-  }
-
-  .atmosphere-image-raised {
-    margin-top: 0;
-  }
-
-  .menu-card-image-wrap {
-    height: 220px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-copy,
-  .hero-photo-card,
-  .story-image,
-  .atmosphere-image,
-  .menu-card,
-  .menu-card-image {
-    animation: none;
-    transition: none;
-  }
 }

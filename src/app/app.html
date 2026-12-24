@@ -1,15 +1,16 @@
 <div class="antialiased">
 <!-- ============ NAV ============ -->
-<nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-[#FFF6EC]/85 border-b-2 border-[#FF5C39]/15">
-  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
-    <a href="#inicio" (click)="scrollTo($event)" class="font-display text-xl md:text-2xl tracking-tight font-black">
-      <span class="text-coral">La Terraza</span> <span class="text-teal font-semibold">Bar & Cocina</span>
+<nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-xl bg-[#10140f]/90 border-b border-[#72F34A]/20">
+  <div class="max-w-7xl mx-auto px-5 h-[4.5rem] flex items-center justify-between">
+    <a href="#inicio" (click)="scrollTo($event)" class="flex items-center gap-3 font-display text-xl md:text-2xl tracking-tight font-black">
+      <img src="/images/taita.jpeg" alt="" class="brand-mark">
+      <span class="brand-lockup"><span class="brand-word">El Taita</span><span class="brand-subtitle">Cafetería / Restaurante</span></span>
     </a>
-    <div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-widest text-[#3D1D2E]/70">
-      <a href="#nosotros" (click)="scrollTo($event)" class="hover:text-coral transition-colors">Nosotros</a>
-      <a href="#menu" (click)="scrollTo($event)" class="hover:text-coral transition-colors">Menú</a>
-      <a href="#galeria" (click)="scrollTo($event)" class="hover:text-coral transition-colors">Ambiente</a>
-      <a href="#contacto" (click)="scrollTo($event)" class="hover:text-coral transition-colors">Contacto</a>
+    <div class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[.16em] text-white/70">
+      <a href="#nosotros" (click)="scrollTo($event)" class="hover:text-teal transition-colors">Nosotros</a>
+      <a href="#menu" (click)="scrollTo($event)" class="hover:text-teal transition-colors">Menú</a>
+      <a href="#galeria" (click)="scrollTo($event)" class="hover:text-teal transition-colors">Ambiente</a>
+      <a href="#contacto" (click)="scrollTo($event)" class="hover:text-teal transition-colors">Contacto</a>
     </div>
     <a href="#reservas" (click)="scrollTo($event)" class="bg-coral text-white font-bold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all hover:scale-105 shadow-lg shadow-[#FF5C39]/40">
       Reservar
@@ -21,18 +22,17 @@
 <header id="inicio" class="hero min-h-screen relative overflow-hidden pt-24 pb-20">
   <div class="hero-layout relative z-10 w-full max-w-7xl mx-auto px-5 grid lg:grid-cols-[1fr_.9fr] items-center gap-12">
     <div class="hero-copy reveal max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
-      <p class="inline-block bg-white/80 backdrop-blur text-plum font-bold uppercase tracking-[.3em] text-[10px] md:text-xs px-5 py-2 rounded-full shadow mb-6" style="color:var(--plum)">
-      Est. 2012 · Coctelería de autor · Cocina de temporada
+      <p class="hero-kicker inline-block font-bold uppercase tracking-[.3em] text-[10px] md:text-xs px-5 py-2 rounded-full mb-6">
+      Parrilla · Cafetería · Restaurante
       </p>
       <h1 class="hero-title font-display font-black" style="color:var(--plum)">
       Donde la noche<br><span class="italic text-coral">sabe mejor</span>
       </h1>
-      <p class="mt-8 max-w-xl mx-auto lg:mx-0 text-base md:text-lg font-medium leading-relaxed" style="color:#5b4150">
-      Cocteles artesanales, platos de temporada y la mejor selección de destilados.
-      Vive la experiencia y reserva tu mesa directo por WhatsApp.
+      <p class="hero-description mt-8 max-w-xl mx-auto lg:mx-0 text-base md:text-lg font-medium leading-relaxed" style="color:#5b4150">
+      Fuego, sabor y buenos momentos alrededor de la mesa. Vení a disfrutar una experiencia con identidad propia y reservá directo por WhatsApp.
       </p>
       <div class="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-      <a href="#menu" (click)="scrollTo($event)" class="w-full sm:w-auto bg-teal text-white font-bold px-8 py-3.5 rounded-full uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all shadow-lg shadow-[#0E8388]/40">
+        <a href="#menu" (click)="scrollTo($event)" class="w-full sm:w-auto bg-teal text-plum font-bold px-8 py-3.5 rounded-full uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all shadow-lg shadow-[#72F34A]/20">
         Ver el menú
       </a>
       <a href="#reservas" (click)="scrollTo($event)" class="w-full sm:w-auto bg-coral text-white font-bold px-8 py-3.5 rounded-full uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all inline-flex items-center justify-center gap-2 shadow-lg shadow-[#FF5C39]/40">
@@ -72,14 +72,12 @@
 <!-- ============ NOSOTROS ============ -->
 <section id="nosotros" class="max-w-7xl mx-auto px-5 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
   <div class="reveal">
-    <p class="text-teal font-bold uppercase tracking-[.35em] text-xs mb-4">Nuestra esencia</p>
-    <h2 class="font-display text-4xl md:text-5xl font-black leading-tight" style="color:var(--plum)">
-      Tradición, <span class="italic text-coral">fuego</span><br>y buena compañía
+      <p class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4">Nuestra esencia</p>
+    <h2 class="font-display text-4xl md:text-5xl font-black leading-tight section-heading">
+      Sabor a fuego,<br><span class="italic text-coral">alma Taita</span>
     </h2>
     <p class="mt-6 font-medium leading-relaxed" style="color:#5b4150">
-      Desde 2012 servimos coctelería de autor y cocina de temporada en un espacio pensado
-      para disfrutar sin prisa. Nuestro bar cuenta con más de 120 etiquetas de destilados,
-      ingredientes locales y una carta que cambia con las estaciones.
+      Un lugar para encontrarse, compartir y disfrutar de una cocina con carácter. El fuego, los ingredientes y la calidez de nuestra gente hacen que cada visita tenga su propio sabor.
     </p>
     <div class="mt-10 grid grid-cols-3 gap-6">
       <div><p class="font-display text-3xl md:text-4xl font-black text-coral" data-counter-index="0">{{ counters()[0] }}+</p><p class="text-xs font-bold uppercase tracking-widest mt-1" style="color:#5b4150">Años de historia</p></div>
@@ -98,8 +96,9 @@
 <section id="menu" class="py-24 md:py-32" style="background:var(--cream2)">
   <div class="max-w-7xl mx-auto px-5">
     <div class="reveal text-center mb-14">
-      <p class="text-teal font-bold uppercase tracking-[.35em] text-xs mb-4">La carta</p>
-      <h2 class="font-display text-4xl md:text-5xl font-black" style="color:var(--plum)">Bebidas & <span class="italic text-coral">Platos</span></h2>
+      <p class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4">Hecho para disfrutar</p>
+      <h2 class="font-display text-4xl md:text-5xl font-black section-heading">La carta <span class="italic text-coral">Taita</span></h2>
+      <div class="neon-rule"></div>
     </div>
 
     <div class="reveal flex flex-wrap justify-center gap-3 mb-12">
@@ -135,8 +134,9 @@
 <!-- ============ AMBIENTE ============ -->
 <section id="galeria" class="max-w-7xl mx-auto px-5 py-24 md:py-32">
   <div class="reveal text-center mb-12">
-    <p class="text-teal font-bold uppercase tracking-[.35em] text-xs mb-4">El ambiente</p>
-    <h2 class="font-display text-4xl md:text-5xl font-black" style="color:var(--plum)">Un lugar para <span class="italic text-coral">quedarse</span></h2>
+    <p class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4">El ambiente</p>
+    <h2 class="font-display text-4xl md:text-5xl font-black section-heading">Un lugar para <span class="italic text-coral">quedarse</span></h2>
+    <div class="neon-rule"></div>
   </div>
   <div class="reveal atmosphere-gallery grid md:grid-cols-3 gap-4">
     <img class="atmosphere-image" src="/images/restaurant.jpg" alt="Bar acogedor con luces cálidas" loading="lazy">
@@ -154,8 +154,8 @@
 <section id="reservas" class="py-24 md:py-32" style="background:linear-gradient(160deg,#FFE3B3,#FFC9A8)">
   <div class="max-w-3xl mx-auto px-5">
     <div class="reveal text-center mb-12">
-      <p class="text-teal font-bold uppercase tracking-[.35em] text-xs mb-4">Reserva tu mesa</p>
-      <h2 class="font-display text-4xl md:text-5xl font-black" style="color:var(--plum)">Aparta tu lugar <span class="italic text-coral">por WhatsApp</span></h2>
+      <p class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4">Tu mesa te espera</p>
+      <h2 class="font-display text-4xl md:text-5xl font-black section-heading">Reservá tu lugar <span class="italic text-coral">por WhatsApp</span></h2>
       <p class="mt-4 font-medium" style="color:#5b4150">Completa los datos y te abriremos WhatsApp con tu reserva lista para enviar. Respuesta en menos de 5 minutos.</p>
     </div>
 
@@ -216,8 +216,8 @@
 <footer id="contacto" class="py-14" style="background:var(--plum)">
   <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-10 text-sm">
     <div>
-      <p class="font-display text-2xl font-black"><span class="text-mango">La Terraza</span> <span class="text-white font-semibold">Bar & Cocina</span></p>
-      <p class="mt-3 font-medium" style="color:#d9b8c8">Coctelería de autor y cocina de temporada desde 2012.</p>
+      <p class="font-display text-2xl font-black"><span class="text-teal">El Taita</span> <span class="text-white font-semibold">Cafetería / Restaurante</span></p>
+      <p class="mt-3 font-medium" style="color:#c6d0bd">Fuego, sabor y buenos momentos alrededor de la mesa.</p>
     </div>
     <div>
       <p class="uppercase tracking-widest text-mango text-xs font-bold mb-3">Horarios</p>
