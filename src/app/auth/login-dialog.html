@@ -1,0 +1,33 @@
+<dialog #dialog class="login" aria-labelledby="login-title" (close)="close()">
+  <div class="login-art">
+    @if (media.url(content().business.logo); as logo) {<img [src]="logo" alt="">}
+    <p>{{ content().business.name }}</p>
+    <span>{{ content().business.subtitle }}</span>
+  </div>
+  <form class="login-form" (submit)="submit($event, user.value, password.value)" novalidate>
+    <button type="button" class="login-close" aria-label="Cerrar" (click)="close()">✕</button>
+    <h2 id="login-title">Administrar el sitio</h2>
+    <p class="ad-muted">Ingresá con tu usuario para editar la web.</p>
+
+    <label class="ad-field">
+      <span>Usuario</span>
+      <input #user class="ad-input" autocomplete="username" autofocus required (input)="error.set('')">
+    </label>
+
+    <label class="ad-field">
+      <span>Contraseña</span>
+      <span class="login-password">
+        <input #password class="ad-input" [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password" required
+               (input)="error.set('')" (keydown)="checkCaps($event)" (keyup)="checkCaps($event)">
+        <button type="button" [attr.aria-pressed]="showPassword()" (click)="showPassword.set(!showPassword())">
+          {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </span>
+    </label>
+
+    @if (capsLock()) {<p class="ad-muted" role="status">Bloq Mayús está activado.</p>}
+    @if (error()) {<p class="ad-error" role="alert">{{ error() }}</p>}
+
+    <button type="submit" class="ad-btn ad-btn-primary login-submit">Entrar</button>
+  </form>
+</dialog>

@@ -29,6 +29,7 @@ export interface MediaItem {
   id: string;
   name: string;
   url: string;
+  createdAt: number;
 }
 
 export function imageRefs(content: SiteContent): ImageRef[] {
@@ -54,8 +55,11 @@ export class MediaLibrary {
   async init(): Promise<void> {
     try {
       const records = await this.media.list();
-      this.state().forEach(item => URL.revokeObjectURL(item.url));
-      this.state.set(records.sort((a, b) => b.createdAt - a.createdAt).map(record => this.toItem(record)));
+      const current = new Map(this.state().map(item => [`${item.id}@${item.createdAt}`, item]));
+      const next = records.sort((a, b) => b.createdAt - a.createdAt)
+        .map(record => current.get(`${record.id}@${record.createdAt}`) ?? this.toItem(record));
+      this.state().filter(item => !next.includes(item)).forEach(item => URL.revokeObjectURL(item.url));
+      this.state.set(next);
     } catch {
       this.error.set('No se pudieron abrir las fotos guardadas en este navegador.');
     }
@@ -83,6 +87,7 @@ export class MediaLibrary {
       URL.revokeObjectURL(item.url);
       return this.toItem(record);
     }));
+    localStorage.setItem('taita.media', String(record.createdAt));
   }
 
   isUsed(id: string): boolean {
@@ -121,6 +126,6 @@ export class MediaLibrary {
   }
 
   private toItem(record: MediaRecord): MediaItem {
-    return { id: record.id, name: record.name, url: URL.createObjectURL(record.blob) };
+    return { id: record.id, name: record.name, url: URL.createObjectURL(record.blob), createdAt: record.createdAt };
   }
 }

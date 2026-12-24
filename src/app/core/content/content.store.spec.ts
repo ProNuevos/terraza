@@ -79,7 +79,10 @@ describe('normalizeContent', () => {
     raw.menu.categories = [];
     raw.hero.title = '<p>ok<script>x()</script></p>';
     raw.theme.accent = 'red; background: url(x)';
+    raw.business.logo = 'https://example.com/pixel.png';
     const content = normalizeContent(raw)!;
+    expect(content.business.logo).toBe('');
+    expect(content.hero.background).toBe('/images/restaurant.jpg');
     expect(content.business.phone).toBe(DEFAULT_CONTENT.business.phone);
     expect(content.menu.categories).toEqual([]);
     expect(content.hero.title).toBe('<p>ok</p>');

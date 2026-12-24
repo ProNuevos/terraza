@@ -1,0 +1,52 @@
+<div class="admin" [class.menu-open]="menuOpen()" [class.preview-open]="previewOpen()" [class.wide-preview]="device() === 'desktop'">
+  <aside class="ad-side">
+    <p class="ad-brand">{{ store.draft().business.name }}</p>
+    <nav aria-label="Secciones del panel">
+      @for (entry of pages; track entry.path) {
+        <a [routerLink]="['/admin', entry.path]" routerLinkActive="on" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ entry.title }}</a>
+      }
+    </nav>
+    <div class="ad-side-foot">
+      <a routerLink="/">Ver la web</a>
+      <button type="button" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </aside>
+  @if (menuOpen()) {<button type="button" class="ad-scrim" aria-label="Cerrar menú" (click)="menuOpen.set(false)"></button>}
+
+  <div class="ad-main">
+    <header class="ad-top">
+      <button type="button" class="ad-btn ad-menu-btn" (click)="menuOpen.set(true)">Menú</button>
+      <div class="ad-top-title">
+        <h1>{{ page().title }}</h1>
+        <p role="status">{{ notice() || (store.hasChanges() ? 'Hay cambios sin publicar' : 'Todo está publicado') }}</p>
+      </div>
+      <div class="ad-actions">
+        <button type="button" class="ad-btn ad-preview-btn" (click)="previewOpen.set(true)">Vista previa</button>
+        <button type="button" class="ad-btn ad-btn-ghost" [disabled]="!store.hasChanges()" (click)="discard()">Descartar</button>
+        <button type="button" class="ad-btn ad-btn-primary" [disabled]="!store.hasChanges()" (click)="publish()">Publicar cambios</button>
+      </div>
+    </header>
+    @if (store.error()) {<p class="ad-alert" role="alert">{{ store.error() }}</p>}
+    @if (media.error()) {<p class="ad-alert" role="alert">{{ media.error() }}</p>}
+    <main class="ad-content">
+      <p class="ad-muted ad-intro">{{ page().intro }}</p>
+      <router-outlet />
+    </main>
+  </div>
+
+  <section class="ad-preview" aria-label="Vista previa">
+    <header>
+      <div class="ad-segment" role="group" aria-label="Tamaño de pantalla">
+        <button type="button" [attr.aria-pressed]="device() === 'mobile'" (click)="setDevice('mobile')">Móvil</button>
+        <button type="button" [attr.aria-pressed]="device() === 'desktop'" (click)="setDevice('desktop')">Escritorio</button>
+      </div>
+      <button type="button" class="ad-btn ad-btn-small ad-preview-close" (click)="previewOpen.set(false)">Cerrar</button>
+    </header>
+    <div #stage class="ad-stage">
+      <iframe src="/?preview=1" title="Vista previa de la web"
+              [style.width.px]="frame().width" [style.height.px]="frame().height"
+              [style.transform]="'translateX(-50%) scale(' + frame().scale + ')'"></iframe>
+    </div>
+  </section>
+</div>
+<app-confirm />

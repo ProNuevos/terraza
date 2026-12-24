@@ -38,6 +38,20 @@ function clean(value: unknown, key = ''): unknown {
   return typeof value === 'string' && value.includes('<') ? sanitizeHtml(value) : value;
 }
 
+const LOCAL_IMAGE = /^(media:[\w-]+|\/images\/[\w.-]+)?$/;
+
+function fixImages(content: SiteContent): SiteContent {
+  const local = (ref: string) => LOCAL_IMAGE.test(ref) ? ref : '';
+  content.business.logo = local(content.business.logo);
+  content.hero.background = local(content.hero.background);
+  const holders = [
+    content.hero.featured, ...content.hero.cards, ...content.about.images, ...content.gallery.images,
+    ...content.menu.categories.flatMap(category => category.items),
+  ];
+  holders.forEach(holder => holder.image = local(holder.image));
+  return content;
+}
+
 function fixColors(content: SiteContent): SiteContent {
   const theme = content.theme;
   for (const key of ['primary', 'accent', 'highlight', 'dark', 'background'] as const) {
@@ -57,5 +71,5 @@ export function normalizeContent(raw: unknown): SiteContent | null {
   if (!isRecord(raw) || raw['schemaVersion'] !== 1) {
     return null;
   }
-  return fixColors(clean(merge(raw, DEFAULT_CONTENT)) as SiteContent);
+  return fixImages(fixColors(clean(merge(raw, DEFAULT_CONTENT)) as SiteContent));
 }

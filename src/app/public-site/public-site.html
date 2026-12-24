@@ -61,14 +61,14 @@
 </header>
 
 <!-- ============ MARQUESINA ============ -->
-@if (c.sections.marquee && c.marquee.length) {
+@if (c.sections.marquee && phrases().length) {
 <div class="overflow-hidden py-4 select-none" style="background:var(--plum)">
-  <p class="sr-only">{{ c.marquee.join('. ') }}</p>
+  <p class="sr-only">{{ phrases().join('. ') }}</p>
   <div class="marquee-track flex whitespace-nowrap w-max" aria-hidden="true">
     @for (copy of [0, 1]; track copy) {
     <span class="flex gap-10 pr-10 text-sm font-bold uppercase tracking-[.3em] text-mango">
       @for (round of [0, 1, 2]; track round) {
-        @for (phrase of c.marquee; track $index) {<span>{{ phrase }}</span><span>✦</span>}
+        @for (phrase of phrases(); track $index) {<span>{{ phrase }}</span><span>✦</span>}
       }
     </span>
     }
@@ -200,14 +200,14 @@
           <div>
             <label for="f-personas" class="text-xs font-bold uppercase tracking-widest text-teal">Personas</label>
             <select id="f-personas" name="people" [(ngModel)]="reservation.people" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-              @for (option of c.reservations.people; track $index) {<option>{{ option }}</option>}
+              @for (option of people(); track $index) {<option>{{ option }}</option>}
             </select>
           </div>
         </div>
         <div>
           <label for="f-zona" class="text-xs font-bold uppercase tracking-widest text-teal">Zona</label>
           <select id="f-zona" name="area" [(ngModel)]="reservation.area" class="field mt-2 w-full px-4 py-3 text-sm font-medium">
-            @for (option of c.reservations.areas; track $index) {<option>{{ option }}</option>}
+            @for (option of areas(); track $index) {<option>{{ option }}</option>}
           </select>
         </div>
         <div>

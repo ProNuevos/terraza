@@ -1,0 +1,45 @@
+<div class="ad-rich" [class.dark]="dark()">
+  <span class="ad-label">{{ label() }}</span>
+  <div class="ad-toolbar" role="toolbar" [attr.aria-label]="'Formato de ' + label()">
+    <button type="button" title="Deshacer" aria-label="Deshacer" (click)="run('undo')">↶</button>
+    <button type="button" title="Rehacer" aria-label="Rehacer" (click)="run('redo')">↷</button>
+    <button type="button" title="Negrita" aria-label="Negrita" [class.on]="active('bold')" (click)="run('toggleBold')"><b>B</b></button>
+    <button type="button" title="Cursiva" aria-label="Cursiva" [class.on]="active('italic')" (click)="run('toggleItalic')"><i>I</i></button>
+    <button type="button" title="Subrayado" aria-label="Subrayado" [class.on]="active('underline')" (click)="run('toggleUnderline')"><u>S</u></button>
+    <button type="button" title="Tachado" aria-label="Tachado" [class.on]="active('strike')" (click)="run('toggleStrike')"><s>T</s></button>
+
+    <select aria-label="Tipo de letra" (change)="font(fontSelect.value)" #fontSelect>
+      <option value="" [selected]="!style('fontFamily')">Fuente del tema</option>
+      @for (option of fonts; track option.id) {
+        <option [value]="stack(option.id)" [selected]="style('fontFamily').includes(option.id)">{{ option.id }}</option>
+      }
+    </select>
+    <select aria-label="Tamaño" (change)="size(sizeSelect.value)" #sizeSelect>
+      <option value="" [selected]="!style('fontSize')">Tamaño normal</option>
+      @for (option of sizes; track option.value) {
+        <option [value]="option.value" [selected]="style('fontSize') === option.value">{{ option.label }}</option>
+      }
+    </select>
+
+    @for (option of colors; track option.value) {
+      <button type="button" class="ad-swatch" [title]="option.label" [attr.aria-label]="option.label"
+              [style.backgroundColor]="swatch(option.value)" (click)="color(option.value)"></button>
+    }
+    <input type="color" title="Otro color" aria-label="Otro color" (input)="color(custom.value)" #custom>
+
+    <button type="button" title="Alinear a la izquierda" aria-label="Alinear a la izquierda" (click)="align('left')">⇤</button>
+    <button type="button" title="Centrar" aria-label="Centrar" (click)="align('center')">↔</button>
+    <button type="button" title="Alinear a la derecha" aria-label="Alinear a la derecha" (click)="align('right')">⇥</button>
+    <button type="button" title="Lista con viñetas" aria-label="Lista con viñetas" [class.on]="active('bulletList')" (click)="run('toggleBulletList')">•≡</button>
+    <button type="button" title="Lista numerada" aria-label="Lista numerada" [class.on]="active('orderedList')" (click)="run('toggleOrderedList')">1≡</button>
+    <button type="button" title="Enlace" aria-label="Enlace" [class.on]="active('link')" (click)="linking.set(!linking())">🔗</button>
+    <button type="button" title="Quitar formato" aria-label="Quitar formato" (click)="clear()">✕</button>
+  </div>
+  @if (linking()) {
+    <div class="ad-link">
+      <input #url class="ad-input" placeholder="https://…" aria-label="Dirección del enlace" (keydown.enter)="link(url.value)">
+      <button type="button" class="ad-btn ad-btn-small" (click)="link(url.value)">Aplicar</button>
+    </div>
+  }
+  <div #editor class="ad-editor rich"></div>
+</div>

@@ -26,3 +26,10 @@ npm test
 La carta, las pestañas, el formulario de reserva y los enlaces de WhatsApp se administran desde el componente Angular `src/app/app.ts`.
 
 Las fotografías del hero, la galería y las ofertas están en `public/images`. Se pueden reemplazar allí por imágenes propias conservando los nombres de archivo.
+
+## Panel de administración
+
+- Abrir con `Ctrl+Alt+A`, o entrando a `/admin` (útil en el móvil).
+- Los cambios quedan en borrador hasta pulsar **Publicar cambios**.
+- Todo se guarda en el navegador (`localStorage` e IndexedDB): solo se ve en ese equipo. Descargá un respaldo desde **Respaldo**.
+- El acceso actual no es seguro: las credenciales están en el código hasta que exista el backend.

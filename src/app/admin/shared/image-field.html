@@ -1,0 +1,41 @@
+<div class="ad-image">
+  <div class="ad-image-thumb">
+    @if (media.url(value()); as src) {<img [src]="src" alt="">} @else {<span>Sin foto</span>}
+  </div>
+  <div class="ad-image-body">
+    <span class="ad-label">{{ label() }}</span>
+    <div class="ad-actions">
+      <button type="button" class="ad-btn ad-btn-small" (click)="show()">{{ value() ? 'Cambiar foto' : 'Elegir foto' }}</button>
+      @if (value()) {<button type="button" class="ad-btn ad-btn-small ad-btn-ghost" (click)="valueChange.emit('')">Quitar</button>}
+    </div>
+    @if (alt() !== null) {
+      <app-text-field label="Descripción de la foto" [value]="alt()!" (valueChange)="altChange.emit($event)" />
+    }
+  </div>
+</div>
+
+<dialog #dialog class="ad-dialog ad-picker" (close)="open.set(false)" [attr.aria-label]="'Elegir foto: ' + label()">
+  <header>
+    <h3>{{ label() }}</h3>
+    <button type="button" class="ad-btn ad-btn-ghost" (click)="close()">Cerrar</button>
+  </header>
+  <label class="ad-btn ad-btn-primary">
+    {{ busy() ? 'Subiendo…' : 'Subir foto' }}
+    <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" [disabled]="busy()" (change)="upload($event)">
+  </label>
+  @if (error()) {<p class="ad-error" role="alert">{{ error() }}</p>}
+  @if (open()) {
+    <div class="ad-picker-grid">
+      @for (item of media.items(); track item.id) {
+        <button type="button" (click)="pick('media:' + item.id)" [class.selected]="value() === 'media:' + item.id">
+          <img [src]="item.url" [alt]="item.name" loading="lazy">
+        </button>
+      }
+      @for (ref of builtin; track ref) {
+        <button type="button" (click)="pick(ref)" [class.selected]="value() === ref">
+          <img [src]="ref" [alt]="ref" loading="lazy">
+        </button>
+      }
+    </div>
+  }
+</dialog>

@@ -1,0 +1,76 @@
+<section class="ad-card">
+  <h2>Encabezado de la carta</h2>
+  <app-rich-field label="Línea superior" [value]="c().menu.kicker" (valueChange)="set('menu.kicker', $event)" />
+  <app-rich-field label="Título" [value]="c().menu.title" (valueChange)="set('menu.title', $event)" />
+</section>
+
+<section class="ad-card">
+  <header>
+    <h2>Categorías</h2>
+    <button type="button" class="ad-btn ad-btn-small ad-add-category" (click)="addCategory()">Agregar categoría</button>
+  </header>
+  <div class="ad-tabs">
+    @for (entry of categories(); track entry.id) {
+      <button type="button" [class.ad-off]="!entry.visible" [attr.aria-pressed]="category().id === entry.id" (click)="select(entry.id)">
+        {{ entry.name || 'Sin nombre' }} ({{ entry.items.length }})
+      </button>
+    }
+  </div>
+  @if (category(); as current) {
+    <app-text-field label="Nombre de la categoría" [value]="current.name" [maxlength]="60" (valueChange)="set(path() + '.name', $event)" />
+    <div class="ad-row">
+      <label class="ad-check">
+        <input #shown type="checkbox" [checked]="current.visible" (change)="set(path() + '.visible', shown.checked)"> Mostrar en la web
+      </label>
+      <button type="button" class="ad-btn ad-btn-small" [disabled]="index() === 0" (click)="shift('menu.categories', index(), -1)">Mover antes</button>
+      <button type="button" class="ad-btn ad-btn-small" [disabled]="index() === categories().length - 1" (click)="shift('menu.categories', index(), 1)">Mover después</button>
+      <button type="button" class="ad-btn ad-btn-small ad-btn-text-danger ad-remove-category" (click)="removeCategory()">Borrar categoría</button>
+    </div>
+  } @else {
+    <p class="ad-empty">La carta está vacía. Agregá tu primera categoría.</p>
+  }
+</section>
+
+@if (category(); as current) {
+  <section class="ad-card">
+    <header>
+      <h2>Productos de {{ current.name }}</h2>
+      <button type="button" class="ad-btn ad-btn-primary ad-btn-small ad-add-item" (click)="addItem()">Agregar producto</button>
+    </header>
+    @for (item of current.items; track item.id; let i = $index) {
+      <article class="ad-item">
+        <div class="ad-row">
+          <button type="button" class="ad-row-title" [class.ad-off]="!item.visible" [attr.aria-expanded]="editing() === item.id"
+                  (click)="editing.set(editing() === item.id ? '' : item.id)">
+            @if (media.url(item.image); as src) {<img [src]="src" alt="">}
+            <span>
+              <strong>{{ item.name || 'Sin nombre' }}</strong>
+              <span class="ad-muted">{{ c().business.currency }}{{ item.price }}{{ item.visible ? '' : ' · oculto' }}</span>
+            </span>
+          </button>
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Subir" [disabled]="i === 0" (click)="shift(path() + '.items', i, -1)">↑</button>
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Bajar" [disabled]="i === current.items.length - 1" (click)="shift(path() + '.items', i, 1)">↓</button>
+          <button type="button" class="ad-btn ad-btn-small" (click)="editing.set(editing() === item.id ? '' : item.id)">{{ editing() === item.id ? 'Listo' : 'Editar' }}</button>
+        </div>
+        @if (editing() === item.id) {
+          <app-image-field label="Foto del producto" [value]="item.image" (valueChange)="setItem(i, 'image', $event)" />
+          <div class="ad-grid">
+            <app-text-field label="Nombre" [value]="item.name" [maxlength]="120" (valueChange)="setItem(i, 'name', $event)" />
+            <app-text-field type="number" label="Precio" [value]="item.price" (valueChange)="setItem(i, 'price', toPrice($event))" />
+            <app-text-field label="Etiqueta" [value]="item.tag" [maxlength]="40" (valueChange)="setItem(i, 'tag', $event)" hint="Ej.: Picante, Firma. Opcional." />
+            <app-text-field type="color" label="Color de la etiqueta" [value]="item.tagColor" (valueChange)="setItem(i, 'tagColor', $event)" />
+          </div>
+          <app-rich-field label="Descripción" [value]="item.description" (valueChange)="setItem(i, 'description', $event)" />
+          <div class="ad-row">
+            <label class="ad-check">
+              <input #available type="checkbox" [checked]="item.visible" (change)="setItem(i, 'visible', available.checked)"> Disponible en la web
+            </label>
+            <button type="button" class="ad-btn ad-btn-small ad-btn-text-danger ad-remove-item" (click)="removeAt(path() + '.items', i, '¿Borrar este producto?')">Borrar producto</button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p class="ad-empty">Esta categoría no tiene productos todavía.</p>
+    }
+  </section>
+}

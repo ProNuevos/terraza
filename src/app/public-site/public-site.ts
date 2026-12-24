@@ -22,6 +22,9 @@ export class PublicSite {
   protected readonly categories = computed(() => this.content().menu.categories.filter(category => category.visible));
   protected readonly category = computed(() =>
     this.categories().find(category => category.id === this.selected()) ?? this.categories()[0]);
+  protected readonly phrases = computed(() => this.content().marquee.filter(text => text.trim()));
+  protected readonly areas = computed(() => this.content().reservations.areas.filter(text => text.trim()));
+  protected readonly people = computed(() => this.content().reservations.people.filter(text => text.trim()));
   protected readonly items = computed(() => this.category()?.items.filter(item => item.visible) ?? []);
   protected readonly hasWhatsapp = computed(() => /\d/.test(this.content().business.whatsapp));
   protected readonly telHref = computed(() => `tel:${this.content().business.phone.replace(/[^\d+]/g, '')}`);
@@ -31,8 +34,8 @@ export class PublicSite {
     phone: '',
     date: '',
     time: '20:00',
-    people: this.content().reservations.people[0] ?? '2',
-    area: this.content().reservations.areas[0] ?? '',
+    people: this.content().reservations.people.find(text => text.trim()) ?? '2',
+    area: this.content().reservations.areas.find(text => text.trim()) ?? '',
     occasion: '',
     note: '',
   };
