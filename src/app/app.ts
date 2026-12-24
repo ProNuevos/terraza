@@ -24,7 +24,6 @@ interface Reservation {
 @Component({
   imports: [FormsModule],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App implements AfterViewInit, OnDestroy {
