@@ -63,8 +63,8 @@ export class AppearancePage extends EditorPage {
     { key: 'primary', label: 'Principal', use: 'Marca, enlaces y botón de la carta' },
     { key: 'accent', label: 'Acento', use: 'Botones de reserva y precios' },
     { key: 'highlight', label: 'Destacado', use: 'Frase de la portada y cinta' },
-    { key: 'dark', label: 'Oscuro', use: 'Barra, pie y títulos' },
-    { key: 'background', label: 'Fondo', use: 'Fondo de las secciones claras' },
+    { key: 'dark', label: 'Fondo', use: 'Fondo oscuro de toda la web' },
+    { key: 'background', label: 'Texto claro', use: 'Títulos y textos sobre el fondo' },
   ] as const;
   protected readonly palettes = [
     { name: 'El Taita', colors: DEFAULT_CONTENT.theme },

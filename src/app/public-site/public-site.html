@@ -62,7 +62,7 @@
 
 <!-- ============ MARQUESINA ============ -->
 @if (c.sections.marquee && phrases().length) {
-<div class="overflow-hidden py-4 select-none" style="background:var(--plum)">
+<div class="marquee overflow-hidden py-4 select-none">
   <p class="sr-only">{{ phrases().join('. ') }}</p>
   <div class="marquee-track flex whitespace-nowrap w-max" aria-hidden="true">
     @for (copy of [0, 1]; track copy) {
@@ -82,10 +82,10 @@
   <div appReveal>
       <div class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4" [appRich]="c.about.kicker"></div>
     <h2 class="font-display text-4xl md:text-5xl font-black leading-tight section-heading" [appRich]="c.about.title" [richInline]="true"></h2>
-    <div class="mt-6 font-medium leading-relaxed" style="color:#5b4150" [appRich]="c.about.text"></div>
+    <div class="muted mt-6 font-medium leading-relaxed" [appRich]="c.about.text"></div>
     <div class="mt-10 grid grid-cols-3 gap-6">
       @for (stat of c.about.stats; track $index) {
-      <div><p class="font-display text-3xl md:text-4xl font-black" [class.text-coral]="$index % 3 === 0" [class.text-teal]="$index % 3 === 1" [class.text-mango]="$index % 3 === 2" [appCountUp]="stat.value"></p><p class="text-xs font-bold uppercase tracking-widest mt-1" style="color:#5b4150">{{ stat.label }}</p></div>
+      <div><p class="font-display text-3xl md:text-4xl font-black" [class.text-coral]="$index % 3 === 0" [class.text-teal]="$index % 3 === 1" [class.text-mango]="$index % 3 === 2" [appCountUp]="stat.value"></p><p class="muted text-xs font-bold uppercase tracking-widest mt-1">{{ stat.label }}</p></div>
       }
     </div>
   </div>
@@ -101,7 +101,7 @@
 
 <!-- ============ MENÚ ============ -->
 @if (c.sections.menu) {
-<section id="menu" class="py-24 md:py-32" style="background:var(--cream2)">
+<section id="menu" class="py-24 md:py-32">
   <div class="max-w-7xl mx-auto px-5">
     <div appReveal class="text-center mb-14">
       <div class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4" [appRich]="c.menu.kicker"></div>
@@ -153,8 +153,8 @@
                 @if (item.tag) {<span class="menu-tag" [style.backgroundColor]="item.tagColor">{{ item.tag }}</span>}
               </div>
               <div class="menu-card-body">
-                <h3 class="font-display text-xl font-black" style="color:var(--plum)">{{ item.name }}</h3>
-                <div class="text-sm font-medium mt-2 leading-relaxed" style="color:#5b4150" [appRich]="item.description"></div>
+                <h3 class="font-display text-xl font-black">{{ item.name }}</h3>
+                <div class="muted text-sm font-medium mt-2 leading-relaxed" [appRich]="item.description"></div>
                 <div class="flex items-end gap-3 mt-5">
                   <span class="price-line flex-1"></span>
                   <span class="font-display text-2xl font-black text-coral">{{ c.business.currency }}{{ item.price }}</span>
@@ -164,7 +164,7 @@
           </ng-template>
         </app-carousel>
       } @else {
-        <p class="text-center font-medium" style="color:#5b4150">Estamos actualizando la carta. Volvé pronto.</p>
+        <p class="muted text-center font-medium">Estamos actualizando la carta. Volvé pronto.</p>
       }
     </div>
   </div>
@@ -188,9 +188,9 @@
   </div>
   <div appReveal class="mt-12 grid sm:grid-cols-3 gap-6 text-center">
     @for (space of c.gallery.spaces; track space.id) {
-    <div class="bg-white rounded-3xl p-6 shadow-lg border-b-4" [style.borderColor]="space.color">
+    <div class="space-card rounded-3xl p-6 border-b-4" [style.borderBottomColor]="space.color">
       <div class="font-display text-2xl font-black" [style.color]="space.color" [appRich]="space.title"></div>
-      <div class="text-sm font-medium mt-2" style="color:#5b4150" [appRich]="space.text"></div>
+      <div class="muted text-sm font-medium mt-2" [appRich]="space.text"></div>
     </div>
     }
   </div>
@@ -199,12 +199,12 @@
 
 <!-- ============ RESERVAS ============ -->
 @if (c.sections.reservations) {
-<section id="reservas" class="py-24 md:py-32" style="background:linear-gradient(160deg,#FFE3B3,#FFC9A8)">
+<section id="reservas" class="py-24 md:py-32">
   <div class="max-w-3xl mx-auto px-5">
     <div appReveal class="text-center mb-12">
       <div class="section-kicker font-bold uppercase tracking-[.35em] text-xs mb-4" [appRich]="c.reservations.kicker"></div>
       <h2 class="font-display text-4xl md:text-5xl font-black section-heading" [appRich]="c.reservations.title" [richInline]="true"></h2>
-      <div class="mt-4 font-medium" style="color:#5b4150" [appRich]="c.reservations.intro"></div>
+      <div class="muted mt-4 font-medium" [appRich]="c.reservations.intro"></div>
     </div>
 
     <div appReveal class="text-center">
@@ -219,19 +219,19 @@
 
 <!-- ============ CONTACTO / FOOTER ============ -->
 @if (c.sections.footer) {
-<footer id="contacto" class="py-14" style="background:var(--plum)">
+<footer id="contacto" class="py-14">
   <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-10 text-sm">
     <div>
       <p class="font-display text-2xl font-black"><span class="text-teal">{{ c.business.name }}</span> <span class="text-white font-semibold">{{ c.business.subtitle }}</span></p>
-      <div class="mt-3 font-medium" style="color:#c6d0bd" [appRich]="c.footer.tagline"></div>
+      <div class="muted mt-3 font-medium" [appRich]="c.footer.tagline"></div>
     </div>
     <div>
       <p class="uppercase tracking-widest text-mango text-xs font-bold mb-3">{{ c.footer.hoursTitle }}</p>
-      <p class="font-medium whitespace-pre-line" style="color:#d9b8c8">{{ c.business.hours }}</p>
+      <p class="muted font-medium whitespace-pre-line">{{ c.business.hours }}</p>
     </div>
     <div>
       <p class="uppercase tracking-widest text-mango text-xs font-bold mb-3">{{ c.footer.contactTitle }}</p>
-      <div class="font-medium flex flex-col items-start" style="color:#d9b8c8">
+      <div class="muted font-medium flex flex-col items-start">
         <span>{{ c.business.address }}</span>
         @if (c.business.phone) {<a [href]="telHref()">{{ c.business.phone }}</a>}
         @if (c.business.email) {<a [href]="'mailto:' + c.business.email">{{ c.business.email }}</a>}
@@ -244,7 +244,7 @@
       }
     </div>
   </div>
-  <p class="text-center text-xs font-medium mt-10" style="color:#8a5f75">{{ c.footer.legal }}</p>
+  <p class="muted text-center text-xs font-medium mt-10">{{ c.footer.legal }}</p>
 </footer>
 }
 
