@@ -39,7 +39,7 @@ describe('MenuPage', () => {
     expect(store.draft().menu.categories[0].items[1].special).toBe(false);
   });
 
-  it('adds, reorders and deletes categories and products', async () => {
+  it('creates and edits categories and products only when the modal is saved', async () => {
     const fixture = TestBed.createComponent(MenuPage);
     const element = fixture.nativeElement as HTMLElement;
     const store = TestBed.inject(ContentStore);
@@ -47,20 +47,51 @@ describe('MenuPage', () => {
       element.querySelector<HTMLButtonElement>(selector)!.click();
       await fixture.whenStable();
     };
+    const type = async (value: string) => {
+      const input = element.querySelector<HTMLInputElement>('.ad-modal input.ad-input')!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+    };
     const categories = () => store.draft().menu.categories;
     await fixture.whenStable();
 
     await click('.ad-add-category');
+    expect(element.querySelector<HTMLButtonElement>('.ad-modal-save')!.disabled).toBe(true);
+    expect(categories().length).toBe(5);
+    await type('Postres nuevos');
+    await click('.ad-modal-save');
     expect(categories().length).toBe(6);
-    await click('.ad-add-item');
-    expect(categories()[5].items[0].name).toBe('Nuevo producto');
+    expect(element.querySelector('.ad-modal')).toBeNull();
 
-    await click('.ad-remove-item');
+    await click('.ad-add-item');
+    await type('Flan');
+    await click('.ad-modal-cancel');
     expect(categories()[5].items).toEqual([]);
 
+    await click('.ad-add-item');
+    await type('Flan');
+    await click('.ad-modal-save');
+    expect(categories()[5].items[0].name).toBe('Flan');
+
+    await click('.ad-edit-item');
+    await type('Flan casero');
     answer = false;
+    await click('.ad-modal-cancel');
+    expect(element.querySelector('.ad-modal')).not.toBeNull();
+    expect(categories()[5].items[0].name).toBe('Flan');
+    await click('.ad-modal-save');
+    expect(categories()[5].items[0].name).toBe('Flan casero');
+
+    await click('.ad-remove-item');
+    expect(categories()[5].items.length).toBe(1);
     await click('.ad-remove-category');
     expect(categories().length).toBe(6);
+    answer = true;
+    await click('.ad-edit-item');
+    await click('.ad-modal-delete');
+    expect(categories()[5].items).toEqual([]);
+    expect(element.querySelector('.ad-modal')).toBeNull();
 
     await click('.ad-tabs button');
     await click('.ad-item [aria-label="Bajar"]');

@@ -132,6 +132,17 @@
   .ad-image-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .ad-image-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; min-width: 11rem; }
 
+  .ad-summary { display: flex; flex: 1; flex-direction: column; gap: .15rem; min-width: 10rem; text-align: left; }
+  .ad-summary strong { font-size: .975rem; }
+  .ad-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: .85rem; }
+  .ad-tiles > .ad-empty { grid-column: 1 / -1; }
+  .ad-tile { gap: .7rem; min-width: 0; }
+  .ad-tile-image { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .65rem; background: var(--a-field); cursor: pointer; }
+  .ad-tile-image img { width: 100%; height: 100%; object-fit: cover; }
+  .ad-tile-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .ad-space { border-top-width: 4px; }
+  .ad-space .ad-summary { flex: 1; justify-content: flex-start; cursor: pointer; }
+  .ad-modal-delete { justify-self: start; }
   .ad-dialog { margin: auto; padding: 1.35rem; border: 1px solid var(--a-line); border-radius: 1.1rem; background: var(--a-panel); box-shadow: 0 30px 80px -20px #000; }
   .ad-dialog::backdrop { background: rgba(4, 7, 3, .72); backdrop-filter: blur(4px); }
   .ad-picker { width: min(48rem, calc(100vw - 2rem)); max-height: 85dvh; }

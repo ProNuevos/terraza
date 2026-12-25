@@ -1,0 +1,85 @@
+<section class="ad-card">
+  <header>
+    <h2>Encabezado</h2>
+    <button type="button" class="ad-btn ad-btn-small ad-edit-header" (click)="editHeader()">Editar textos</button>
+  </header>
+  <p class="ad-summary"><span class="ad-muted">{{ plain(c().gallery.kicker) }}</span><strong>{{ plain(c().gallery.title) }}</strong></p>
+</section>
+
+<section class="ad-card">
+  <header>
+    <h2>Galería ({{ c().gallery.images.length }})</h2>
+    <button type="button" class="ad-btn ad-btn-primary ad-btn-small ad-add-photo" (click)="editPhoto()">Agregar foto</button>
+  </header>
+  <div class="ad-tiles">
+    @for (photo of c().gallery.images; track $index) {
+      <article class="ad-item ad-tile">
+        <button type="button" class="ad-tile-image" [attr.aria-label]="'Editar foto ' + ($index + 1)" (click)="editPhoto($index)">
+          @if (media.url(photo.image); as src) {<img [src]="src" [alt]="photo.alt">} @else {<span class="ad-muted">Sin foto</span>}
+        </button>
+        <p class="ad-muted ad-tile-text">{{ photo.alt || 'Sin descripción' }}</p>
+        <div class="ad-row-buttons">
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Antes" [disabled]="$first" (click)="shift('gallery.images', $index, -1)">↑</button>
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Después" [disabled]="$last" (click)="shift('gallery.images', $index, 1)">↓</button>
+          <button type="button" class="ad-btn ad-btn-small ad-edit-photo" (click)="editPhoto($index)">Editar</button>
+          <button type="button" class="ad-btn ad-btn-small ad-btn-text-danger ad-remove-photo" (click)="removePhoto($index)">Borrar</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="ad-empty">La galería está vacía. Agregá una foto del local.</p>
+    }
+  </div>
+</section>
+
+<section class="ad-card">
+  <header>
+    <h2>Espacios y promociones ({{ c().gallery.spaces.length }})</h2>
+    <button type="button" class="ad-btn ad-btn-primary ad-btn-small ad-add-space" (click)="editSpace()">Agregar tarjeta</button>
+  </header>
+  <div class="ad-tiles">
+    @for (space of c().gallery.spaces; track space.id) {
+      <article class="ad-item ad-tile ad-space" [style.border-top-color]="space.color">
+        <button type="button" class="ad-summary" (click)="editSpace(space)">
+          <strong>{{ plain(space.title) || 'Sin título' }}</strong>
+          <span class="ad-muted ad-tile-text">{{ plain(space.text) }}</span>
+        </button>
+        <div class="ad-row-buttons">
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Antes" [disabled]="$first" (click)="shift('gallery.spaces', $index, -1)">↑</button>
+          <button type="button" class="ad-btn ad-btn-small ad-icon" aria-label="Después" [disabled]="$last" (click)="shift('gallery.spaces', $index, 1)">↓</button>
+          <button type="button" class="ad-btn ad-btn-small ad-edit-space" (click)="editSpace(space)">Editar</button>
+          <button type="button" class="ad-btn ad-btn-small ad-btn-text-danger ad-remove-space" (click)="removeSpace(space.id)">Borrar</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="ad-empty">No hay tarjetas. Agregá una para anunciar un espacio o una promo.</p>
+    }
+  </div>
+</section>
+
+@if (headerForm.value(); as form) {
+  <app-modal heading="Textos de la galería" (save)="saveHeader()" (dismiss)="dismiss(headerForm)">
+    <app-rich-field label="Línea superior" [value]="form.kicker" (valueChange)="headerForm.patch({ kicker: $event })" />
+    <app-rich-field label="Título" [value]="form.title" (valueChange)="headerForm.patch({ title: $event })" />
+  </app-modal>
+}
+
+@if (photoForm.value(); as form) {
+  <app-modal [heading]="form.index < 0 ? 'Nueva foto' : 'Editar foto'" [canSave]="!!form.image" (save)="savePhoto()" (dismiss)="dismiss(photoForm)">
+    <app-image-field label="Foto de la galería" [announce]="false" [value]="form.image" [alt]="form.alt"
+                     (valueChange)="photoForm.patch({ image: $event })" (altChange)="photoForm.patch({ alt: $event })" />
+    @if (form.index >= 0) {
+      <button type="button" class="ad-btn ad-btn-text-danger ad-modal-delete" (click)="removePhoto(form.index)">Borrar foto</button>
+    }
+  </app-modal>
+}
+
+@if (spaceForm.value(); as form) {
+  <app-modal [heading]="isNewSpace(form.id) ? 'Nueva tarjeta' : 'Editar tarjeta'" [canSave]="!!plain(form.title)" (save)="saveSpace()" (dismiss)="dismiss(spaceForm)">
+    <app-rich-field label="Título" [value]="form.title" (valueChange)="spaceForm.patch({ title: $event })" />
+    <app-rich-field label="Texto" [value]="form.text" (valueChange)="spaceForm.patch({ text: $event })" />
+    <app-text-field type="color" label="Color" [value]="form.color" (valueChange)="spaceForm.patch({ color: $event })" />
+    @if (!isNewSpace(form.id)) {
+      <button type="button" class="ad-btn ad-btn-text-danger ad-modal-delete" (click)="removeSpace(form.id)">Borrar tarjeta</button>
+    }
+  </app-modal>
+}

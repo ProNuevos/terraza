@@ -1,0 +1,25 @@
+<div class="carousel" [class.carousel-center]="align() === 'center'" [class.playing]="playing()" [style.--duration]="autoplay() + 'ms'" role="region" aria-roledescription="carrusel" [attr.aria-label]="label()"
+     (pointerenter)="hovering.set(true)" (pointerleave)="hovering.set(false)" (pointerdown)="stop()" (focusin)="stop()" (wheel)="stop()">
+  <div #track class="carousel-track" tabindex="0" (scroll)="sync()" (keydown.arrowleft)="step(-1, $event)" (keydown.arrowright)="step(1, $event)">
+    @for (item of items(); track item.id; let i = $index) {
+      <div class="carousel-slide" [class.active]="i === current()">
+        <ng-container [ngTemplateOutlet]="template()" [ngTemplateOutletContext]="{ $implicit: item }" />
+      </div>
+    }
+  </div>
+  @if (stops().length > 1) {
+    <div class="carousel-controls">
+      <button type="button" class="carousel-arrow carousel-prev" aria-label="Anterior" (click)="step(-1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <div class="carousel-dots">
+        @for (stop of stops(); track $index) {
+          <button type="button" [attr.aria-label]="'Ver ' + ($index + 1) + ' de ' + stops().length" [attr.aria-current]="$index === current()" (click)="step($index - current())"></button>
+        }
+      </div>
+      <button type="button" class="carousel-arrow carousel-next" aria-label="Siguiente" (click)="step(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  }
+</div>

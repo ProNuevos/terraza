@@ -6,13 +6,14 @@ import { ContentStore } from '../core/content/content.store';
 import { MediaLibrary } from '../core/content/media.library';
 import { specialties } from '../core/content/specialties';
 import { CountUpDirective, isPreview, RevealDirective } from '../shared/reveal.directive';
+import { Carousel } from '../shared/carousel';
 import { RichDirective } from '../shared/rich.directive';
 import { Reservation, reservationMessage, whatsappUrl } from './reservation';
 import { themeVariables } from './theme';
 
 @Component({
   selector: 'app-public-site',
-  imports: [FormsModule, RichDirective, RevealDirective, CountUpDirective],
+  imports: [FormsModule, RichDirective, RevealDirective, CountUpDirective, Carousel],
   templateUrl: './public-site.html',
 })
 export class PublicSite {
@@ -39,6 +40,8 @@ export class PublicSite {
   }));
   protected readonly category = computed(() =>
     this.categories().find(category => category.id === this.selected()) ?? this.categories()[0]);
+  protected readonly showSpecials = computed(() =>
+    this.specials().length > 0 && !this.categories().some(category => category.id === this.selected()));
   protected readonly phrases = computed(() => this.content().marquee.filter(text => text.trim()));
   protected readonly areas = computed(() => this.content().reservations.areas.filter(text => text.trim()));
   protected readonly people = computed(() => this.content().reservations.people.filter(text => text.trim()));

@@ -15,6 +15,7 @@ export class ImageField {
   readonly label = input.required<string>();
   readonly value = input.required<ImageRef>();
   readonly alt = input<string | null>(null);
+  readonly announce = input(true);
   readonly valueChange = output<ImageRef>();
   readonly altChange = output<string>();
 
@@ -37,13 +38,17 @@ export class ImageField {
   protected pick(ref: ImageRef): void {
     this.valueChange.emit(ref);
     this.close();
-    void this.dialogs.saved('Foto cambiada');
+    if (this.announce()) {
+      void this.dialogs.saved('Foto cambiada');
+    }
   }
 
   protected async remove(): Promise<void> {
     if (await this.dialogs.confirm({ title: '¿Quitar esta foto?', text: this.label(), action: 'Quitar' })) {
       this.valueChange.emit('');
-      await this.dialogs.saved('Foto quitada');
+      if (this.announce()) {
+        await this.dialogs.saved('Foto quitada');
+      }
     }
   }
 

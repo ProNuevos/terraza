@@ -81,19 +81,28 @@ describe('PublicSite', () => {
     });
     await store.publish();
     const { fixture, element } = await render();
+    const open = async (name: string) => {
+      [...element.querySelectorAll<HTMLButtonElement>('button.tab-btn')].find(button => button.textContent!.trim() === name)!.click();
+      await fixture.whenStable();
+    };
+    expect(element.querySelector('button.tab-btn')!.classList).toContain('tab-specials');
+    expect(element.querySelector('button.tab-btn.active')!.classList).toContain('tab-specials');
     expect(names(element, '.special-card h4').slice(0, 2)).toEqual(['Rib Eye 400 g', 'Negroni de la Casa']);
+    await open('Cocteles');
+    expect(element.querySelector('.special-card')).toBeNull();
     expect(names(element, 'button.tab-btn')).not.toContain('Platos principales');
     expect(names(element, '.menu-card h3')).not.toContain('Negroni de la Casa');
 
     await store.update(d => d.menu.categories[3].items[0].visible = false);
     await store.publish();
     await fixture.whenStable();
+    await open('Especialidad de la casa');
     expect(names(element, '.special-card h4')).not.toContain('Rib Eye 400 g');
 
     await store.update(d => d.menu.categories.forEach(c => c.items.forEach(item => item.special = false)));
     await store.publish();
     await fixture.whenStable();
-    expect(element.querySelector('.specials')).toBeNull();
+    expect(element.querySelector('.specials, .tab-specials')).toBeNull();
     expect(names(element, '.menu-card h3')).toContain('Negroni de la Casa');
   });
 

@@ -14,7 +14,11 @@ export class DialogService {
   private readonly store = inject(ContentStore);
 
   async confirm({ title, text, action, tone = 'danger' }: ConfirmOptions): Promise<boolean> {
+    let gone!: () => void;
+    // Callers may remove the <dialog> hosting this alert, so wait until it has left the DOM.
+    const closed = new Promise<void>(resolve => gone = resolve);
     const result = await this.modal(tone, {
+      didDestroy: () => gone(),
       titleText: title,
       text,
       icon: tone === 'danger' ? 'warning' : 'question',
@@ -24,6 +28,7 @@ export class DialogService {
       reverseButtons: true,
       focusCancel: tone === 'danger',
     });
+    await closed;
     return result.isConfirmed;
   }
 
@@ -61,7 +66,7 @@ export class DialogService {
     return Swal.fire({
       ...options,
       // A modal <dialog> sits in the top layer: anything appended to <body> would hide behind it.
-      target: document.querySelector<HTMLElement>('dialog[open]') ?? document.body,
+      target: [...document.querySelectorAll<HTMLElement>('dialog[open]')].pop() ?? document.body,
       buttonsStyling: false,
       heightAuto: false,
       customClass: {

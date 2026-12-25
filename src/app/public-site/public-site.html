@@ -109,58 +109,62 @@
       <div class="neon-rule"></div>
     </div>
 
-    @if (specials().length) {
-    <div appReveal class="specials">
-      <h3 class="specials-title">
-        <img class="specials-crown" src="/images/corona.svg" alt="" aria-hidden="true">
-        <span>{{ c.menu.specialTitle }}</span>
-      </h3>
-      <div class="specials-grid" [class.single]="specials().length === 1">
-        @for (item of specials(); track item.id) {
-          <article class="special-card">
-            <div class="special-image">
-              @if (media.url(item.image); as src) {<img [src]="src" [alt]="item.name" loading="lazy">}
-              <span class="special-seal"><img class="" src="/images/corona.svg" alt="" aria-hidden="true"></span>
-              @if (item.tag) {<span class="menu-tag" [style.backgroundColor]="item.tagColor">{{ item.tag }}</span>}
-            </div>
-            <div class="special-body">
-              <h4>{{ item.name }}</h4>
-              <div class="special-description" [appRich]="item.description"></div>
-              <span class="special-price">{{ c.business.currency }}{{ item.price }}</span>
-            </div>
-          </article>
-        }
-      </div>
-    </div>
-    }
-
-    <div appReveal class="flex flex-wrap justify-center gap-3 mb-12">
+    <div appReveal class="menu-tabs">
+      @if (specials().length) {
+        <button type="button" class="tab-btn tab-specials font-bold text-sm uppercase tracking-widest px-6 py-2.5 rounded-full"
+                [class.active]="showSpecials()" [attr.aria-pressed]="showSpecials()" (click)="select('')">
+          <img src="/images/corona.svg" alt="" aria-hidden="true">{{ c.menu.specialTitle || 'Especialidad de la casa' }}
+        </button>
+      }
       @for (entry of categories(); track entry.id) {
         <button type="button" class="tab-btn font-bold text-sm uppercase tracking-widest px-6 py-2.5 rounded-full"
-                [class.active]="category()?.id === entry.id"
-                [attr.aria-pressed]="category()?.id === entry.id"
+                [class.active]="!showSpecials() && category()?.id === entry.id"
+                [attr.aria-pressed]="!showSpecials() && category()?.id === entry.id"
                 (click)="select(entry.id)">{{ entry.name }}</button>
       }
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      @for (item of items(); track item.id) {
-        <article class="menu-card">
-          <div class="menu-card-image-wrap">
-            @if (media.url(item.image); as src) {<img class="menu-card-image" [src]="src" [alt]="item.name" loading="lazy">}
-            @if (item.tag) {<span class="menu-tag" [style.backgroundColor]="item.tagColor">{{ item.tag }}</span>}
-          </div>
-          <div class="menu-card-body">
-            <h3 class="font-display text-xl font-black" style="color:var(--plum)">{{ item.name }}</h3>
-            <div class="text-sm font-medium mt-2 leading-relaxed" style="color:#5b4150" [appRich]="item.description"></div>
-            <div class="flex items-end gap-3 mt-5">
-              <span class="price-line flex-1"></span>
-              <span class="font-display text-2xl font-black text-coral">{{ c.business.currency }}{{ item.price }}</span>
-            </div>
-          </div>
-        </article>
-      } @empty {
-        @if (!specials().length) {<p class="col-span-full text-center font-medium" style="color:#5b4150">Estamos actualizando la carta. Volvé pronto.</p>}
+    <div appReveal>
+      @if (showSpecials()) {
+        <div class="specials">
+          <app-carousel [items]="specials()" [label]="c.menu.specialTitle" align="center" [autoplay]="5000">
+            <ng-template let-item>
+              <article class="special-card">
+                <div class="special-image">
+                  @if (media.url(item.image); as src) {<img [src]="src" [alt]="item.name" loading="lazy">}
+                  <span class="special-seal"><img src="/images/corona.svg" alt="" aria-hidden="true"></span>
+                  @if (item.tag) {<span class="menu-tag" [style.backgroundColor]="item.tagColor">{{ item.tag }}</span>}
+                </div>
+                <div class="special-body">
+                  <h4>{{ item.name }}</h4>
+                  <div class="special-description" [appRich]="item.description"></div>
+                  <span class="special-price">{{ c.business.currency }}{{ item.price }}</span>
+                </div>
+              </article>
+            </ng-template>
+          </app-carousel>
+        </div>
+      } @else if (items().length) {
+        <app-carousel class="menu-carousel" [items]="items()" [label]="category()?.name ?? ''">
+          <ng-template let-item>
+            <article class="menu-card">
+              <div class="menu-card-image-wrap">
+                @if (media.url(item.image); as src) {<img class="menu-card-image" [src]="src" [alt]="item.name" loading="lazy">}
+                @if (item.tag) {<span class="menu-tag" [style.backgroundColor]="item.tagColor">{{ item.tag }}</span>}
+              </div>
+              <div class="menu-card-body">
+                <h3 class="font-display text-xl font-black" style="color:var(--plum)">{{ item.name }}</h3>
+                <div class="text-sm font-medium mt-2 leading-relaxed" style="color:#5b4150" [appRich]="item.description"></div>
+                <div class="flex items-end gap-3 mt-5">
+                  <span class="price-line flex-1"></span>
+                  <span class="font-display text-2xl font-black text-coral">{{ c.business.currency }}{{ item.price }}</span>
+                </div>
+              </div>
+            </article>
+          </ng-template>
+        </app-carousel>
+      } @else {
+        <p class="text-center font-medium" style="color:#5b4150">Estamos actualizando la carta. Volvé pronto.</p>
       }
     </div>
   </div>
